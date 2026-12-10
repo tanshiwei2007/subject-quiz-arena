@@ -32,6 +32,10 @@ let quizStreak = 0;
 let questionTimer = 30;
 let timerHandle;
 let questionLocked = false;
+let ownedPowerUps = loadPowerUps();
+let sessionPowerUps = {};
+let freezeSeconds = 0;
+let doubleSeconds = 0;
 
 // Reads saved questions or starts with the sample set.
 function loadQuestions() {
@@ -57,6 +61,80 @@ function readList(key) {
   } catch {
     return [];
   }
+}
+
+// Reads owned power-ups and safely fills missing item counts.
+function loadPowerUps() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKeys.powerUps)) || {};
+    return { fifty: Number(saved.fifty) || 0, freeze: Number(saved.freeze) || 0, double: Number(saved.double) || 0 };
+  } catch {
+    return { fifty: 0, freeze: 0, double: 0 };
+  }
+}
+
+// Saves power-up ownership in this browser.
+function savePowerUps() {
+  localStorage.setItem(storageKeys.powerUps, JSON.stringify(ownedPowerUps));
+}
+
+// Displays owned power-up counts and shop affordability.
+function renderShop() {
+  ["fifty", "freeze", "double"].forEach((name) => {
+    document.querySelector(`#owned-${name}`).textContent = `Owned: ${ownedPowerUps[name]}`;
+    const cost = { fifty: 1200, freeze: 1500, double: 2000 }[name];
+    const button = document.querySelector(`[data-power="${name}"]`);
+    button.disabled = totalPoints < cost;
+    button.textContent = ownedPowerUps[name] ? `Buy (${cost.toLocaleString()} pts)` : `${cost.toLocaleString()} pts`;
+  });
+}
+
+// Buys an item when the player has enough points.
+function buyPowerUp(event) {
+  const name = event.target.dataset.power;
+  const cost = { fifty: 1200, freeze: 1500, double: 2000 }[name];
+  if (!name || totalPoints < cost) {
+    document.querySelector("#shop-message").textContent = "You need more points for that power-up.";
+    return;
+  }
+  totalPoints -= cost;
+  ownedPowerUps[name] += 1;
+  localStorage.setItem(storageKeys.points, String(totalPoints));
+  savePowerUps();
+  document.querySelector("#total-points").textContent = totalPoints.toLocaleString();
+  document.querySelector("#shop-message").textContent = "Power-up purchased and saved.";
+  renderShop();
+}
+
+// Enables only the power-ups available for this quiz.
+function renderQuizPowerUps() {
+  document.querySelectorAll("[data-use-power]").forEach((button) => {
+    const name = button.dataset.usePower;
+    button.disabled = !ownedPowerUps[name] || sessionPowerUps[name] || questionLocked;
+    button.classList.toggle("power-active", name === "double" && doubleSeconds > 0);
+  });
+}
+
+// Uses one available power-up during the current quiz.
+function usePowerUp(event) {
+  const name = event.target.dataset.usePower;
+  if (!name || !ownedPowerUps[name] || sessionPowerUps[name] || questionLocked) return;
+  sessionPowerUps[name] = true;
+  ownedPowerUps[name] -= 1;
+  savePowerUps();
+  if (name === "fifty") removeWrongAnswers();
+  if (name === "freeze") freezeSeconds = 10;
+  if (name === "double") doubleSeconds = 10;
+  document.querySelector("#quiz-message").textContent = `${event.target.textContent.trim()} activated.`;
+  renderQuizPowerUps();
+  renderShop();
+}
+
+// Hides two wrong answers while leaving the right answer visible.
+function removeWrongAnswers() {
+  const answer = Number(quizQuestions[quizIndex].answer);
+  const wrongButtons = [...document.querySelectorAll(".answer-button")].filter((button, index) => index !== answer && !button.hidden);
+  wrongButtons.sort(() => Math.random() - 0.5).slice(0, 2).forEach((button) => { button.hidden = true; });
 }
 
 // Saves questions in this browser.
@@ -134,7 +212,10 @@ function initializeHome() {
   document.querySelector("#question-list").addEventListener("click", deleteQuestion);
   document.querySelector("#start-quiz").addEventListener("click", startQuiz);
   document.querySelector("#quit-quiz").addEventListener("click", showHome);
+  document.querySelector(".shop-items").addEventListener("click", buyPowerUp);
+  document.querySelector("#quiz-power-ups").addEventListener("click", usePowerUp);
   window.addEventListener("storage", updateSavedDashboard);
+  renderShop();
 }
 
 // Starts a quiz with up to twenty shuffled questions.
@@ -147,6 +228,9 @@ function startQuiz() {
   quizIndex = 0;
   quizScore = 0;
   quizStreak = 0;
+  sessionPowerUps = {};
+  freezeSeconds = 0;
+  doubleSeconds = 0;
   document.querySelector("#home").hidden = true;
   document.querySelector("#quiz-screen").hidden = false;
   showQuizQuestion();
@@ -168,6 +252,7 @@ function showQuizQuestion() {
   document.querySelector("#session-points").textContent = quizScore;
   document.querySelector("#quiz-message").textContent = "Choose the best answer.";
   renderAnswerButtons(item);
+  renderQuizPowerUps();
   timerHandle = setInterval(updateQuizTimer, 1000);
 }
 
@@ -187,6 +272,14 @@ function renderAnswerButtons(item) {
 
 // Counts down once each second and handles a timeout.
 function updateQuizTimer() {
+  if (freezeSeconds > 0) {
+    freezeSeconds -= 1;
+    document.querySelector("#quiz-timer").textContent = `❄ ${questionTimer}`;
+    if (freezeSeconds === 0) document.querySelector("#quiz-timer").textContent = questionTimer;
+    return;
+  }
+  if (doubleSeconds > 0) doubleSeconds -= 1;
+  renderQuizPowerUps();
   questionTimer -= 1;
   document.querySelector("#quiz-timer").textContent = questionTimer;
   if (questionTimer <= 0) answerQuestion(-1);
@@ -199,13 +292,17 @@ function answerQuestion(selectedIndex) {
   clearInterval(timerHandle);
   const item = quizQuestions[quizIndex];
   const correct = selectedIndex === Number(item.answer);
-  const points = correct ? (quizStreak > 0 ? 120 : pointsForTime(questionTimer)) : 0;
+  const doubled = correct && doubleSeconds > 0;
+  let points = correct ? (quizStreak > 0 ? 120 : pointsForTime(questionTimer)) : 0;
+  if (doubled) points *= 2;
+  doubleSeconds = 0;
   quizStreak = correct ? quizStreak + 1 : 0;
   quizScore += points;
   document.querySelector("#question-points").textContent = points;
   document.querySelector("#quiz-streak").textContent = quizStreak;
   document.querySelector("#session-points").textContent = quizScore;
-  document.querySelector("#quiz-message").textContent = correct ? `Correct! You earned ${points} points.` : selectedIndex < 0 ? "Time is up. No points this time." : "Not quite. No points this time.";
+  document.querySelector("#quiz-message").textContent = correct ? `Correct! You earned ${points} points${doubled ? " (2x bonus)" : ""}.` : selectedIndex < 0 ? "Time is up. No points this time." : "Not quite. No points this time.";
+  renderQuizPowerUps();
   document.querySelectorAll(".answer-button").forEach((button, index) => {
     button.disabled = true;
     if (index === Number(item.answer)) button.classList.add("answer-correct");
@@ -229,6 +326,7 @@ function finishQuiz() {
   totalPoints += quizScore;
   localStorage.setItem(storageKeys.points, String(totalPoints));
   document.querySelector("#total-points").textContent = totalPoints.toLocaleString();
+  renderShop();
   document.querySelector("#quiz-progress").style.width = "100%";
   document.querySelector("#question-progress").textContent = "Quiz complete";
   document.querySelector("#quiz-question").textContent = `Nice work! You scored ${quizScore} points.`;
@@ -254,6 +352,10 @@ function updateSavedDashboard(event) {
   if (event.key === storageKeys.history) {
     matchHistory = readList(storageKeys.history);
     renderHistory();
+  }
+  if (event.key === storageKeys.powerUps) {
+    ownedPowerUps = loadPowerUps();
+    renderShop();
   }
 }
 

@@ -52,3 +52,14 @@ Kept speed-based scoring for the first correct answer in each streak.
 - Result: Worked
 - What I checked or changed myself: Tested 30s timer, speed scoring, +120 streak bonus, wrong/timeout reset, and page refresh.
 - Commit: Add timed quiz and scoring system
+## Entry 05 - 2026-12-10 15:17
+- Tool and model: Codex, GPT-6
+- Goal: Build Feature 3, points and power-ups.
+- Prompt (exact): "Read @AGENTS.md and @docs/SPEC.md. Build Feature 3 only: Points and power-ups (update index.html, style.css, script.js).\
+Allow buying the 3 single-use power-ups in the Home Page Shop using accumulated points (50/50: 1200 pts, Freeze Time: 1500 pts, 2x Points: 2000 pts) and save owned items in localStorage. Display the 3 power-up buttons in the bottom-left corner during the quiz (each usable once per session): 50/50 removes 2 wrong options, Freeze Time pauses timer for 10s then resumes, and 2x Points doubles points if answered correctly within 10s. Do not use browser browser-control tools. Keep functions under 30 lines with simple comments. Log this prompt to docs/PROMPT_LOG.md and suggest a commit message."
+- What the agent did: Added shop purchases with points deduction and saved inventory in localStorage.
+Added once-per-session quiz power-ups for 50/50, a 10-second timer freeze, and a 10-second 2x scoring window.
+- Files changed: index.html, style.css, script.js, docs/PROMPT_LOG.md
+- Result: Worked
+- What I checked or changed myself: Tested shop purchases, insufficient points warning, in-quiz 50/50, Freeze Time, 2x Points, and page refresh in browser.
+- Commit: Add power-up shop and in-quiz tools
