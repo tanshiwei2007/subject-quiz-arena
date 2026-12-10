@@ -16,10 +16,15 @@ An assignment project for practicing subject questions in a Quizizz-inspired qui
    - Check: Points and owned power-ups persist in localStorage; shop purchases deduct the listed cost.
    - Check: 50/50, Freeze Time, and 2x Points each work once per session under their stated rules.
 4. Results and review
-   - Check: Results show a leaderboard podium with sample leaderboard bots and save match placements to history.
+   - Check: Solo quiz results show a leaderboard podium with dynamic AI bot scores; room games show only joined room players.
    - Check: Review highlights correct answers green and wrong answers red; Quit and Rematch work.
-5. Room code multiplayer and AI mode
+5. Room code multiplayer
    - Check: Players can create, edit (update), and delete a 4-digit room code (e.g., 1234), and friends can join the room to play and appear on the leaderboard.
-   - Check: Players can choose "Play vs AI" where an AI generator creates 1-20 questions and competes on the leaderboard.
+6. Match History enhancements & 2D Character Designer
+   - Check: Match History shows newest matches first (e.g., Match 24 at top), displays only the top 5 with a Show More/Hide toggle, and lets players delete entries.
+   - Check: Players can design a 2D SVG character (handsome male / pretty female styles, skin tones: beige/brown/dark brown, optional hat/glasses/shoes, mandatory gender/top/bottom before starting a quiz).
+7. Account Auth (Register/Login/Forgot Password) & Profile Settings
+   - Check: Register (name, email, password, confirm password), Login (email, password, links to Register & Forgot Password), and Forgot Password OTP flow work via localStorage.
+   - Check: Top-right Profile button opens Profile settings (edit name, email, phone, avatar; Dark Mode black background toggle; custom Logout confirmation modal).
 ## Not in this version
 - Online multiplayer, backend accounts, or server-based storage.

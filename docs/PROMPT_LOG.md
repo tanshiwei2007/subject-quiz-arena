@@ -91,6 +91,7 @@ Ran static function-length and forbidden-dialog checks, reviewed git status, and
 - What I checked or changed myself: STUDENT TO FILL IN
 - Commit: STUDENT TO FILL IN
 
+
 ## Entry 08 - 2026-12-10 15:55
 - Tool and model: Codex, GPT-6
 - Goal: Fix Rematch visibility before starting a new quiz.
@@ -100,4 +101,118 @@ The handler hides the results and review containers, then starts the quiz at Que
 - Files changed: script.js, docs/PROMPT_LOG.md
 - Result: Worked
 - What I checked or changed myself: Confirmed Rematch handler resets visibility before calling startQuiz; browser interaction not run.
+- Commit: STUDENT TO FILL IN
+## Entry 09 - 2026-12-10 16:15
+- Tool and model: Codex, GPT-6
+- Goal: Build Feature 5, room code multiplayer and AI mode.
+- Prompt (exact): "Read @AGENTS.md and @docs/SPEC.md. Build Feature 5 only: Room code multiplayer and AI mode (update index.html, style.css, script.js).\\
+1\\. Room Code Mode: Let a player enter their name and create a 4-digit room code (e.g., 1234), edit/update the room name or code, delete the room, and let friends join by entering the code (saved in localStorage so another browser tab/player can join and play the room's quiz). Display actual joined room players and their scores on the Leaderboard instead of sample bots.\\
+2\\. Play vs AI Mode: Add a \"Play vs AI\" button on the Home Page that dynamically generates 1-20 subject/math/science questions and pits the player against an AI opponent on the Leaderboard.\\
+Do not use browser-control tools. Keep functions under 30 lines with simple comments. Log this prompt to docs/PROMPT_LOG.md and suggest a commit message."
+- What the agent did: Added localStorage room creation, editing, deletion, joining, and cross-tab refresh for room players and scores.
+Added Play vs AI with a randomized 1–20 question set and an AI leaderboard entry.
+- Files changed: index.html, style.css, script.js, docs/PROMPT_LOG.md
+- Result: Partly worked
+- What I checked or changed myself: Ran node --check script.js and checked named functions stay under 30 lines; browser interaction was not run as requested.
+- Commit: Build room multiplayer and AI mode
+
+
+## Entry 10 - 2026-12-10
+- Tool and model: Codex, GPT-6
+- Goal: Build Feature 5 only, room code multiplayer.
+- Prompt (exact): "Read @AGENTS.md and @docs/SPEC.md. Build Feature 5 only: Room code multiplayer mode (update index.html, style.css, script.js).\\
+Let a player enter their name and create a 4-digit room code (e.g., 1234), edit/update the room name or code, delete the room, and let friends join by entering the code (saved in localStorage so another browser tab/player can join and play the room's quiz). Display actual joined room players and their scores on the Leaderboard instead of sample bots.\\
+Do not use browser-control tools. Keep functions under 30 lines with simple comments. Log this prompt to docs/PROMPT_LOG.md and suggest a commit message."
+- What the agent did: Improved room updates so an owner can change the room name or code without losing its roster. Added per-tab player IDs for room joining and score attribution, and changed room results to show joined players and their saved scores instead of solo sample bots.
+- Files changed: index.html, style.css, script.js, docs/PROMPT_LOG.md
+- Result: Static checks passed; browser interaction was not run as requested.
+- What I checked or changed myself: Ran node --check script.js, checked named functions stay under 30 lines, and ran git diff --check.
+- Commit: Add room code multiplayer
+
+## Entry 11 - 2026-12-10 16:42
+- Tool and model: Codex, GPT-6
+- Goal: Remove the separate AI quiz mode and make solo bot scores dynamic while keeping room results limited to room players.
+- Prompt (exact): "Read @AGENTS.md and @docs/SPEC.md. Update index.html, style.css, and script.js with these 3 clean changes:\\
+1\\. Remove the \"Play vs AI\" button and all Play-vs-AI mode code completely.\\
+2\\. When playing solo via \"Start Quiz\", simulate the 4 AI bots answering the quiz questions dynamically so their scores vary realistically every match based on question count instead of fixed 850/620/410/180 points.\\
+3\\. When playing inside a created or joined Room Code match, do not include any AI bots—only show the real joined room players and their scores on the Leaderboard.\\
+Do not use browser-control tools. Keep functions under 30 lines with simple comments. Log this prompt to docs/PROMPT_LOG.md and suggest a commit message."
+- What the agent did: Removed the Play vs AI control, generated-question handler, and AI-specific quiz mode logic.
+Added per-question solo bot scoring with varied accuracy and answer speed; room results use only saved room players.
+- Files changed: index.html, script.js, docs/PROMPT_LOG.md
+- Result: Worked
+- What I checked or changed myself: JavaScript syntax and function-length checks passed, and git diff --check passed. Browser interaction was not run per request.
+- Commit: STUDENT TO FILL IN
+## Entry 12 - 2026-12-10 17:10
+- Tool and model: Codex, GPT-6
+- Goal: Add improved match history and a saved 2D character creator.
+- Prompt (exact): "(see conversation)"
+- What the agent did: Added newest-first history with stable match numbers, a five item default view, expansion, and per-match deletion.
+Added a saved SVG character creator and required character selections before starting or joining room quizzes; displayed the avatar in quiz and results.
+- Files changed: index.html, style.css, script.js, docs/PROMPT_LOG.md
+- Result: Worked
+- What I checked or changed myself: STUDENT TO FILL IN
+- Commit: STUDENT TO FILL IN
+
+## Entry 13 - 2026-12-10 21:48
+- Tool and model: Codex, GPT-6
+- Goal: Add account authentication and profile settings.
+- Prompt (exact): "Read @AGENTS.md and @docs/SPEC.md. Update index.html, style.css, and script.js with: 1. Auth Flow (localStorage): Add Register (name, email, password, confirm password) and Login (email, password, plus 'Not registered yet?' and 'Forgot password?' links). Forgot password flow: enter email -> display simulated 6-digit email OTP -> verify OTP -> enter new password -> show 'New password success!' -> return to Login. 2. Top-Right Profile & Dark Mode: Add a Profile icon/button in the top-right header (matching the red-circled area) opening a Profile page/modal where the user can edit name, email, phone number, and profile avatar (including their 2D character), toggle Dark Mode (pure black #000000 background), and click Logout to open a custom in-page confirmation modal ('Are you sure you want to logout?' with Cancel and Logout buttons). Do not use browser-control tools or native alert/confirm/prompt. Keep functions under 30 lines with simple comments. Log this prompt to docs/PROMPT_LOG.md and suggest a commit message."
+- What the agent did: Added localStorage registration, login, simulated OTP password recovery, and session restore.
+Added editable profile settings, the 2D character avatar option, pure black dark mode, and an in-page logout confirmation.
+- Files changed: index.html, style.css, script.js, docs/PROMPT_LOG.md
+- Result: Partly worked; static checks passed, browser interaction was not run as requested.
+- What I checked or changed myself: STUDENT TO FILL IN
+- Commit: STUDENT TO FILL IN
+
+## Entry 14 - 2026-12-10 22:12
+- Tool and model: Codex, GPT-6
+- Goal: Refine the character SVG and replace profile avatars with saved photos.
+- Prompt (exact): "Read @AGENTS.md and @docs/SPEC.md. Update index.html, style.css, and script.js with these two visual & UI upgrades:\
+
+1. Refined 2D Character SVG Creator:
+   - Add visible arms/hands and legs/feet (so shoes sit properly on the feet).
+   - Fix hair alignment so hair sits tightly on the head with zero gap.
+   - Make "Handsome style" have sharp anime-inspired male eyes, eyebrows, and styled short hair; make "Pretty style" have long flowing hair, larger expressive eyelashes/eyes, and soft blush.
+   - Ensure glasses are rendered with clear lenses so the character's eyes remain clearly visible underneath, and hats sit naturally over the top of the hair.
+
+2. Top-Right Profile & Photo Avatar Card:
+   - Move the "Profile" button strictly to the top-right corner of the header bar (on the same row as the logo and nav links), displaying the circular user avatar (`profile.jpg` by default).
+   - Remove the 2D character avatar option from the Profile page. Instead, add a circular photo avatar overlapping a pastel header banner using `profile.jpg` as the default image, with a file picker (`<input type="file" accept="image/*">`) so users can select a picture from their device, preview it immediately, and click "Save Profile" to persist it in localStorage.
+   - Keep the clean stacked profile rows (Phone, Mail, Dark mode toggle with black background, Profile details edit form, and Log out custom modal).
+
+Do not use browser-control tools or native alert/confirm/prompt. Keep functions under 30 lines with simple comments. Log this prompt to docs/PROMPT_LOG.md and suggest a commit message."
+- What the agent did: Added layered character limbs, style-specific hair and eyes, and glasses/hat/shoe details.
+Replaced the profile avatar chooser with an upload preview and saved circular photo avatar in the header and profile card.
+- Files changed: index.html, style.css, script.js, docs/PROMPT_LOG.md
+- Result: Partly worked; static checks passed, browser interaction was not run as requested. The default profile.jpg asset is not present.
+- What I checked or changed myself: STUDENT TO FILL IN
+- Commit: STUDENT TO FILL IN
+
+## Entry 15 - 2026-12-10 22:30
+- Tool and model: Codex, GPT-6
+- Goal: Send password reset OTPs by email.
+- Prompt (exact): "Read @AGENTS.md and @docs/SPEC.md. Update index.html and script.js for the Forgot Password OTP flow:\
+1\. Do NOT display the generated 6-digit OTP on the webpage or in any text message (change the button text to \"Send OTP to Email\" and only show \"OTP sent! Please check your email inbox.\" after sending).\
+2\. Load the EmailJS browser SDK in index.html and send the generated 6-digit OTP to the user's entered email address using emailjs.send(\"YOUR_SERVICE_ID\", \"YOUR_TEMPLATE_ID\", { to_email: email, otp_code: otp }, \"YOUR_PUBLIC_KEY\").\
+3\. Keep the OTP verification and new password reset flow working cleanly, and keep all functions under 30 lines. Log this prompt to docs/PROMPT_LOG.md."
+- What the agent did: Loaded the EmailJS browser SDK and sent the generated OTP to the entered email through the requested template parameters.
+Changed the recovery UI to show only a generic sent message and preserved verification and password reset.
+- Files changed: index.html, script.js, docs/PROMPT_LOG.md
+- Result: Partly worked; code was reviewed, but live email delivery needs valid EmailJS IDs and was not tested.
+- What I checked or changed myself: STUDENT TO FILL IN
+- Commit: STUDENT TO FILL IN
+
+## Entry 16 - 2026-12-10 22:30
+- Tool and model: Codex, GPT-6
+- Goal: Send password reset OTPs to email and preserve the reset flow.
+- Prompt (exact): "Read @AGENTS.md and @docs/SPEC.md. Update index.html and script.js for the Forgot Password OTP flow:\
+1\. Do NOT display the generated 6-digit OTP on the webpage or in any text message (change the button text to "Send OTP to Email" and only show "OTP sent! Please check your email inbox." after sending).
+2\. Load the EmailJS browser SDK in index.html and send the generated 6-digit OTP to the user's entered email address using emailjs.send("service_xzxfkub", "YOUR_TEMPLATE_ID", { to_email: email, otp_code: otp }, "YOUR_PUBLIC_KEY").
+3\. Keep the OTP verification and new password reset flow working cleanly, and keep all functions under 30 lines. Log this prompt to docs/PROMPT_LOG.md."
+- What the agent did: Kept the OTP private in JavaScript and retained the generic sent message.
+Updated the EmailJS service ID and reset the verification forms when a new request starts.
+- Files changed: index.html, script.js, docs/PROMPT_LOG.md
+- Result: Partly worked; static checks passed, but live email delivery requires the configured template ID and public key.
+- What I checked or changed myself: STUDENT TO FILL IN
 - Commit: STUDENT TO FILL IN
