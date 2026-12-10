@@ -33,6 +33,16 @@
     </section>
     <footer>Made for curious minds <span>✦</span></footer>
   </main>
+  <main id="results-screen" class="results-screen" hidden>
+    <section class="results-panel">
+      <button id="review-answers" class="button button-blue review-button" type="button">Review All Questions</button>
+      <p class="eyebrow">MATCH COMPLETE</p><h1>Leaderboard</h1>
+      <p id="result-summary" class="result-summary"></p>
+      <div id="leaderboard" class="leaderboard"></div>
+      <section id="review-panel" class="review-panel" hidden><h2>Question review</h2><div id="review-list"></div></section>
+      <div class="result-actions"><button id="quit-results" class="button result-quit" type="button">Quit</button><button id="rematch" class="button button-blue" type="button">Rematch</button></div>
+    </section>
+  </main>
   <main id="quiz-screen" class="quiz-screen" hidden>
     <section class="quiz-panel" aria-live="polite">
       <div class="quiz-topline"><button id="quit-quiz" class="quiz-quit" type="button">← Home</button><span id="question-progress">Question 1 of 20</span><span class="timer-pill"><span aria-hidden="true">⏱</span> <strong id="quiz-timer">30</strong>s</span></div>

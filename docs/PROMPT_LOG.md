@@ -63,3 +63,15 @@ Added once-per-session quiz power-ups for 50/50, a 10-second timer freeze, and a
 - Result: Worked
 - What I checked or changed myself: Tested shop purchases, insufficient points warning, in-quiz 50/50, Freeze Time, 2x Points, and page refresh in browser.
 - Commit: Add power-up shop and in-quiz tools
+
+## Entry 06 - 2026-12-10 15:30
+- Tool and model: Codex, GPT-6
+- Goal: Build Feature 4, results and review.
+- Prompt (exact): "Read @AGENTS.md and @docs/SPEC.md. Build Feature 4 only: Results and review (update index.html, style.css, script.js).\
+After finishing the quiz, display a leaderboard podium showing 1st, 2nd, and 3rd place in the center, surrounded by remaining players (4th place and below) using sample bots plus the player's score, and save the player's placement to Match History in localStorage. Put a \"Review All Questions\" button in the top-right corner of the result screen (highlighting correct answers in green and wrong answers in red), and \"Quit\" (back to Home) and \"Rematch\" (restart 1-20 quiz) buttons at the bottom. Do not use browser-control tools. Keep functions under 30 lines with simple comments. Log this prompt to docs/PROMPT_LOG.md and suggest a commit message."
+- What the agent did: Added a results screen with ranked sample bots, player score, podium styling, and saved placement history.
+Added answer review with green and red highlights, plus Quit and Rematch navigation.
+- Files changed: index.html, style.css, script.js, docs/PROMPT_LOG.md
+- Result: Worked
+- What I checked or changed myself: Tested leaderboard podium, green/red question review, Rematch, Quit, Match History persistence, and saved screenshots.
+- Commit: Add quiz results and answer review

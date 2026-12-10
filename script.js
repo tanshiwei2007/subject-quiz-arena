@@ -28,6 +28,7 @@ let matchHistory = readList(storageKeys.history);
 let quizQuestions = [];
 let quizIndex = 0;
 let quizScore = 0;
+let quizAnswers = [];
 let quizStreak = 0;
 let questionTimer = 30;
 let timerHandle;
@@ -212,6 +213,9 @@ function initializeHome() {
   document.querySelector("#question-list").addEventListener("click", deleteQuestion);
   document.querySelector("#start-quiz").addEventListener("click", startQuiz);
   document.querySelector("#quit-quiz").addEventListener("click", showHome);
+  document.querySelector("#review-answers").addEventListener("click", toggleReview);
+  document.querySelector("#quit-results").addEventListener("click", showHome);
+  document.querySelector("#rematch").addEventListener("click", startQuiz);
   document.querySelector(".shop-items").addEventListener("click", buyPowerUp);
   document.querySelector("#quiz-power-ups").addEventListener("click", usePowerUp);
   window.addEventListener("storage", updateSavedDashboard);
@@ -227,6 +231,7 @@ function startQuiz() {
   quizQuestions = [...questions].sort(() => Math.random() - 0.5).slice(0, 20);
   quizIndex = 0;
   quizScore = 0;
+  quizAnswers = [];
   quizStreak = 0;
   sessionPowerUps = {};
   freezeSeconds = 0;
@@ -292,6 +297,7 @@ function answerQuestion(selectedIndex) {
   clearInterval(timerHandle);
   const item = quizQuestions[quizIndex];
   const correct = selectedIndex === Number(item.answer);
+  quizAnswers.push({ ...item, selected: selectedIndex, correct });
   const doubled = correct && doubleSeconds > 0;
   let points = correct ? (quizStreak > 0 ? 120 : pointsForTime(questionTimer)) : 0;
   if (doubled) points *= 2;
@@ -320,25 +326,45 @@ function pointsForTime(secondsLeft) {
   return 0;
 }
 
-// Saves the finished quiz points and returns to the home page.
+// Saves the finished quiz and displays its leaderboard.
 function finishQuiz() {
   clearInterval(timerHandle);
   totalPoints += quizScore;
   localStorage.setItem(storageKeys.points, String(totalPoints));
   document.querySelector("#total-points").textContent = totalPoints.toLocaleString();
   renderShop();
-  document.querySelector("#quiz-progress").style.width = "100%";
-  document.querySelector("#question-progress").textContent = "Quiz complete";
-  document.querySelector("#quiz-question").textContent = `Nice work! You scored ${quizScore} points.`;
-  document.querySelector("#answer-grid").innerHTML = "";
-  document.querySelector("#quiz-message").textContent = "Your points have been added to your total.";
-  document.querySelector("#quiz-timer").textContent = "✓";
-  document.querySelector("#question-points").textContent = quizScore;
+  renderResults();
+}
+
+// Creates a ranked leaderboard and saves the player's placement.
+function renderResults() {
+  const bots = [{ name: "Nova", score: 850 }, { name: "Pixel", score: 620 }, { name: "Comet", score: 410 }, { name: "Buddy", score: 180 }];
+  const players = [...bots, { name: "You", score: quizScore, player: true }].sort((first, second) => second.score - first.score);
+  const place = players.findIndex((player) => player.player) + 1;
+  const placement = `${place}${place === 1 ? "st" : place === 2 ? "nd" : place === 3 ? "rd" : "th"}`;
+  matchHistory.unshift({ placement, score: quizScore, date: new Date().toLocaleDateString() });
+  localStorage.setItem(storageKeys.history, JSON.stringify(matchHistory));
+  document.querySelector("#result-summary").textContent = `You scored ${quizScore} points and placed ${placement}.`;
+  document.querySelector("#leaderboard").innerHTML = players.map((player, index) => `<div class="leader-row ${index < 3 ? `leader-place-${index + 1}` : ""} ${player.player ? "leader-you" : ""}"><span>${index + 1}</span><strong>${player.name}</strong><b>${player.score.toLocaleString()} pts</b></div>`).join("");
+  document.querySelector("#review-list").innerHTML = quizAnswers.map((answer, index) => `<article class="review-question"><h3>${index + 1}. ${escapeText(answer.question)}</h3>${answer.choices.map((choice, option) => `<div class="review-choice ${option === Number(answer.answer) ? "review-correct" : ""} ${option === answer.selected && !answer.correct ? "review-wrong" : ""}">${"ABCD"[option]}. ${escapeText(choice)}${option === Number(answer.answer) ? " · Correct" : ""}${option === answer.selected && !answer.correct ? " · Your answer" : ""}</div>`).join("")}</article>`).join("");
+  document.querySelector("#home").hidden = true;
+  document.querySelector("#quiz-screen").hidden = true;
+  document.querySelector("#results-screen").hidden = false;
+  document.querySelector("#review-panel").hidden = true;
+  renderHistory();
+}
+
+// Opens or closes the answers and color-coded review.
+function toggleReview() {
+  const panel = document.querySelector("#review-panel");
+  panel.hidden = !panel.hidden;
+  document.querySelector("#review-answers").textContent = panel.hidden ? "Review All Questions" : "Hide Review";
 }
 
 // Returns from the quiz screen to the home page.
 function showHome() {
   clearInterval(timerHandle);
+  document.querySelector("#results-screen").hidden = true;
   document.querySelector("#quiz-screen").hidden = true;
   document.querySelector("#home").hidden = false;
 }
