@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Subject Quiz Arena</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Subject Quiz Arena home"><span class="brand-mark">Q</span> Quiz Arena</a>
+    <nav aria-label="Main navigation"><a href="#home">Home</a><a href="#question-bank">Question Bank</a><a href="#match-history">Match History</a><a href="#power-up-shop">Power-Up Shop</a></nav>
+  </header>
+  <main id="home">
+    <section class="hero">
+      <div class="hero-copy"><p class="eyebrow">YOUR NEXT BIG BRAIN MOMENT</p><h1>Ready to play,<br><span>quiz champion?</span></h1><p>Pick up where you left off and put your subject knowledge to the test.</p><button id="start-quiz" class="button button-light" type="button">Start Quiz <span aria-hidden="true">→</span></button><p id="start-message" class="message" aria-live="polite"></p></div>
+      <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="floating-card card-a">A</div><div class="floating-card card-b">?</div><div class="hero-bolt">✦</div><div class="hero-trophy">🏆</div><div class="hero-spark">✧</div></div>
+      <div class="hero-stat"><span class="stat-icon">✦</span><span>YOUR TOTAL POINTS</span><strong id="total-points">0</strong></div>
+    </section>
+    <section class="section question-section" id="question-bank">
+      <div class="section-heading"><div><p class="eyebrow">MAKE IT YOURS</p><h2>Question bank</h2><p class="section-intro">Add your own questions, or practice with the starter set.</p></div><span id="question-count" class="count-pill">0 questions</span></div>
+      <div class="bank-layout"><form id="question-form" class="panel question-form" novalidate>
+        <h3>Add a question</h3><label for="question-text">Question</label><textarea id="question-text" rows="3" placeholder="Type your question here..."></textarea>
+        <div class="choice-grid"><div><label for="choice-a">Choice A</label><input id="choice-a" type="text" placeholder="Answer option"></div><div><label for="choice-b">Choice B</label><input id="choice-b" type="text" placeholder="Answer option"></div><div><label for="choice-c">Choice C</label><input id="choice-c" type="text" placeholder="Answer option"></div><div><label for="choice-d">Choice D</label><input id="choice-d" type="text" placeholder="Answer option"></div></div>
+        <label for="correct-answer">Correct answer</label><select id="correct-answer"><option value="">Choose the correct choice</option><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select>
+        <p id="form-message" class="message" aria-live="polite"></p><button class="button button-blue" type="submit">＋ Add question</button>
+      </form><div class="panel bank-list-panel"><div class="list-heading"><h3>Your questions</h3><span class="list-hint">View and manage</span></div><div id="question-list" class="question-list" aria-live="polite"></div></div></div>
+    </section>
+    <section class="section dashboard-section">
+      <div class="section-heading"><div><p class="eyebrow">YOUR PROGRESS</p><h2>Keep the streak going</h2></div></div>
+      <div class="dashboard-grid"><article id="match-history" class="panel history-panel"><div class="panel-heading"><span class="panel-icon history-icon">↗</span><div><p class="eyebrow">PAST GAMES</p><h3>Match history</h3></div></div><div id="history-list" class="history-list"></div></article>
+        <article id="power-up-shop" class="panel shop-panel"><div class="panel-heading"><span class="panel-icon shop-icon">✦</span><div><p class="eyebrow">POWER UP</p><h3>Power-up shop</h3></div></div><p class="shop-intro">Get ready for your next match.</p><div class="shop-items"><div class="shop-item"><span class="shop-emoji">🎯</span><span><strong>50/50 Tool</strong><small>Remove two wrong choices</small></span><b>1,200 <small>pts</small></b></div><div class="shop-item"><span class="shop-emoji">❄️</span><span><strong>Freeze Time</strong><small>Pause the clock for 10 sec</small></span><b>1,500 <small>pts</small></b></div><div class="shop-item"><span class="shop-emoji">⚡</span><span><strong>2x Points</strong><small>Double a question's points</small></span><b>2,000 <small>pts</small></b></div></div><p class="shop-note">Purchases will be available in a future feature.</p></article></div>
+    </section>
+    <footer>Made for curious minds <span>✦</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
