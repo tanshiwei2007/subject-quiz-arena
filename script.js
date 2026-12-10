@@ -45,16 +45,17 @@ let quizMode = "solo";
 let botScores = [];
 let character = loadCharacter();
 let showAllHistory = false;
-let passwordResetEmail = "";
-let generatedOtp = "";
 let activeAccount = null;
 
 // Returns the saved accounts or an empty list.
 function loadAccounts() { return readList(storageKeys.accounts); }
 
-// Switches between the three account screens.
+// Switches between login and register screens.
 function showAuthView(view) {
-  ["login", "register", "forgot"].forEach((name) => { document.querySelector(`#${name}-view`).hidden = name !== view; });
+  ["login", "register"].forEach((name) => {
+    const el = document.querySelector(`#${name}-view`);
+    if (el) el.hidden = name !== view;
+  });
 }
 
 // Registers an account after validating its details.
@@ -86,56 +87,6 @@ function loginAccount(event) {
   localStorage.setItem(storageKeys.session, email);
   activeAccount = account;
   openApp();
-}
-
-// Sends a six digit recovery code to the registered email.
-async function sendOtp(event) {
-  event.preventDefault();
-  const email = document.querySelector("#forgot-email").value.trim().toLowerCase();
-  const message = document.querySelector("#otp-message");
-  if (!loadAccounts().some((account) => account.email === email)) { message.textContent = "No account uses that email."; return; }
-  document.querySelector("#otp-form").hidden = true;
-  document.querySelector("#new-password-form").hidden = true;
-  document.querySelector("#otp-entry").value = "";
-  passwordResetEmail = email;
-  const otp = String(Math.floor(100000 + Math.random() * 900000));
-  generatedOtp = otp;
-  message.textContent = "Sending OTP...";
-
-try {
-    await emailjs.send("service_xzxfkub", "template_xxxxxxx", { to_email: email, otp_code: otp }, "xxxxxxxxxxxxxxx");
-    message.textContent = "OTP sent! Please check your email inbox.";
-  } catch (error) {
-    generatedOtp = "";
-    message.textContent = "Could not send the OTP. Please try again.";
-    return;
-  }
-  document.querySelector("#otp-form").hidden = false;
-}
-
-// Checks the recovery code before showing the password form.
-function verifyOtp(event) {
-  event.preventDefault();
-  if (document.querySelector("#otp-entry").value !== generatedOtp) { document.querySelector("#otp-message").textContent = "That OTP is incorrect."; return; }
-  document.querySelector("#otp-message").textContent = "OTP verified.";
-  document.querySelector("#new-password-form").hidden = false;
-}
-
-// Saves a replacement password after confirmation.
-function resetPassword(event) {
-  event.preventDefault();
-  const password = document.querySelector("#new-password").value;
-  if (password !== document.querySelector("#new-password-confirm").value) { document.querySelector("#otp-message").textContent = "Passwords do not match."; return; }
-  const accounts = loadAccounts();
-  const account = accounts.find((item) => item.email === passwordResetEmail);
-  if (!account) return;
-  account.password = password;
-  localStorage.setItem(storageKeys.accounts, JSON.stringify(accounts));
-  document.querySelector("#otp-message").textContent = "New password success!";
-  document.querySelector("#new-password-form").hidden = true;
-  document.querySelector("#otp-form").hidden = true;
-  document.querySelector("#login-message").textContent = "New password success! Please log in.";
-  showAuthView("login");
 }
 
 // Opens the app using the signed-in account.
@@ -486,13 +437,8 @@ function initializeGameControls() {
 function initializeAuth() {
   document.querySelector("#register-form").addEventListener("submit", registerAccount);
   document.querySelector("#login-form").addEventListener("submit", loginAccount);
-  document.querySelector("#forgot-email-form").addEventListener("submit", sendOtp);
-  document.querySelector("#otp-form").addEventListener("submit", verifyOtp);
-  document.querySelector("#new-password-form").addEventListener("submit", resetPassword);
   document.querySelector("#show-register").addEventListener("click", () => showAuthView("register"));
   document.querySelector("#show-login").addEventListener("click", () => showAuthView("login"));
-  document.querySelector("#forgot-back").addEventListener("click", () => showAuthView("login"));
-  document.querySelector("#show-forgot").addEventListener("click", () => showAuthView("forgot"));
   document.querySelector("#profile-open").addEventListener("click", openProfile);
   document.querySelector("#profile-close").addEventListener("click", () => { document.querySelector("#profile-modal").hidden = true; });
   document.querySelector("#profile-form").addEventListener("submit", saveProfile);
