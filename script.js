@@ -215,7 +215,7 @@ function initializeHome() {
   document.querySelector("#quit-quiz").addEventListener("click", showHome);
   document.querySelector("#review-answers").addEventListener("click", toggleReview);
   document.querySelector("#quit-results").addEventListener("click", showHome);
-  document.querySelector("#rematch").addEventListener("click", startQuiz);
+  document.querySelector("#rematch").addEventListener("click", rematchQuiz);
   document.querySelector(".shop-items").addEventListener("click", buyPowerUp);
   document.querySelector("#quiz-power-ups").addEventListener("click", usePowerUp);
   window.addEventListener("storage", updateSavedDashboard);
@@ -239,6 +239,13 @@ function startQuiz() {
   document.querySelector("#home").hidden = true;
   document.querySelector("#quiz-screen").hidden = false;
   showQuizQuestion();
+}
+
+// Hides results and review before starting a fresh quiz.
+function rematchQuiz() {
+  document.querySelector("#results-screen").hidden = true;
+  document.querySelector("#review-panel").hidden = true;
+  startQuiz();
 }
 
 // Displays the current question and starts its countdown.

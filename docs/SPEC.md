@@ -18,6 +18,8 @@ An assignment project for practicing subject questions in a Quizizz-inspired qui
 4. Results and review
    - Check: Results show a leaderboard podium with sample leaderboard bots and save match placements to history.
    - Check: Review highlights correct answers green and wrong answers red; Quit and Rematch work.
-
+5. Room code multiplayer and AI mode
+   - Check: Players can create, edit (update), and delete a 4-digit room code (e.g., 1234), and friends can join the room to play and appear on the leaderboard.
+   - Check: Players can choose "Play vs AI" where an AI generator creates 1-20 questions and competes on the leaderboard.
 ## Not in this version
 - Online multiplayer, backend accounts, or server-based storage.

@@ -75,3 +75,29 @@ Added answer review with green and red highlights, plus Quit and Rematch navigat
 - Result: Worked
 - What I checked or changed myself: Tested leaderboard podium, green/red question review, Rematch, Quit, Match History persistence, and saved screenshots.
 - Commit: Add quiz results and answer review
+
+## Entry 07 - 2026-12-10 15:40
+- Tool and model: Codex, GPT-6
+- Goal: Prepare project explanation, manual test record, README, and submission check.
+- Prompt (exact): "Read @AGENTS.md, @.agents/skills/explain-code/SKILL.md, and @.claude/skills/submission-check/SKILL.md (if present). Do not use browser-control tools.\
+1\. Generate docs/CODE_EXPLAINED.md explaining index.html, style.css, and script.js simply in plain English.\
+2\. Update docs/TESTS.md with completed manual test results matching all checks in docs/SPEC.md.\
+3\. Update README.md with clear project overview and how to run index.html locally.\
+4\. Run a final submission check against AGENTS.md rules (function line limits, no alert/confirm/prompt, clean git status) and log this prompt to docs/PROMPT_LOG.md."
+- What the agent did: Wrote a plain-English guide to the HTML, CSS, and JavaScript, updated the spec-aligned manual test record, and replaced README placeholders with project and run instructions.
+Ran static function-length and forbidden-dialog checks, reviewed git status, and recorded browser-only items as not run where no prior evidence existed.
+- Files changed: README.md, docs/CODE_EXPLAINED.md, docs/TESTS.md, docs/PROMPT_LOG.md
+- Result: Partly worked
+- What I checked or changed myself: STUDENT TO FILL IN
+- Commit: STUDENT TO FILL IN
+
+## Entry 08 - 2026-12-10 15:55
+- Tool and model: Codex, GPT-6
+- Goal: Fix Rematch visibility before starting a new quiz.
+- Prompt (exact): "Fix Rematch in script.js: when clicking Rematch, hide the results and review containers before showing the quiz container and starting Question 1. Keep functions under 30 lines and log this prompt in docs/PROMPT_LOG.md."
+- What the agent did: Routed the Rematch button to a dedicated handler.
+The handler hides the results and review containers, then starts the quiz at Question 1.
+- Files changed: script.js, docs/PROMPT_LOG.md
+- Result: Worked
+- What I checked or changed myself: Confirmed Rematch handler resets visibility before calling startQuiz; browser interaction not run.
+- Commit: STUDENT TO FILL IN
