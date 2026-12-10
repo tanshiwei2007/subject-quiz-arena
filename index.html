@@ -33,6 +33,16 @@
     </section>
     <footer>Made for curious minds <span>✦</span></footer>
   </main>
+  <main id="quiz-screen" class="quiz-screen" hidden>
+    <section class="quiz-panel" aria-live="polite">
+      <div class="quiz-topline"><button id="quit-quiz" class="quiz-quit" type="button">← Home</button><span id="question-progress">Question 1 of 20</span><span class="timer-pill"><span aria-hidden="true">⏱</span> <strong id="quiz-timer">30</strong>s</span></div>
+      <div class="progress-track"><div id="quiz-progress" class="progress-fill"></div></div>
+      <p class="eyebrow">SUBJECT QUIZ</p><h1 id="quiz-question">Question text</h1>
+      <div id="answer-grid" class="answer-grid"></div>
+      <div class="quiz-scoreline"><span>Question points <strong id="question-points">0</strong></span><span>Streak <strong id="quiz-streak">0</strong></span><span>Total <strong id="session-points">0</strong></span></div>
+      <p id="quiz-message" class="quiz-message" aria-live="polite"></p>
+    </section>
+  </main>
   <script src="script.js"></script>
 </body>
 </html>

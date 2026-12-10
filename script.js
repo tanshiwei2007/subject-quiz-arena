@@ -25,6 +25,13 @@ const storageKeys = { questions: "quizQuestions", points: "quizPoints", powerUps
 let questions = loadQuestions();
 let totalPoints = readNumber(storageKeys.points);
 let matchHistory = readList(storageKeys.history);
+let quizQuestions = [];
+let quizIndex = 0;
+let quizScore = 0;
+let quizStreak = 0;
+let questionTimer = 30;
+let timerHandle;
+let questionLocked = false;
 
 // Reads saved questions or starts with the sample set.
 function loadQuestions() {
@@ -125,10 +132,117 @@ function initializeHome() {
   renderHistory();
   document.querySelector("#question-form").addEventListener("submit", addQuestion);
   document.querySelector("#question-list").addEventListener("click", deleteQuestion);
-  document.querySelector("#start-quiz").addEventListener("click", () => {
-    document.querySelector("#start-message").textContent = "Quiz gameplay is coming in Feature 2.";
-  });
+  document.querySelector("#start-quiz").addEventListener("click", startQuiz);
+  document.querySelector("#quit-quiz").addEventListener("click", showHome);
   window.addEventListener("storage", updateSavedDashboard);
+}
+
+// Starts a quiz with up to twenty shuffled questions.
+function startQuiz() {
+  if (!questions.length) {
+    document.querySelector("#start-message").textContent = "Add at least one question before starting.";
+    return;
+  }
+  quizQuestions = [...questions].sort(() => Math.random() - 0.5).slice(0, 20);
+  quizIndex = 0;
+  quizScore = 0;
+  quizStreak = 0;
+  document.querySelector("#home").hidden = true;
+  document.querySelector("#quiz-screen").hidden = false;
+  showQuizQuestion();
+}
+
+// Displays the current question and starts its countdown.
+function showQuizQuestion() {
+  clearInterval(timerHandle);
+  if (quizIndex >= quizQuestions.length) return finishQuiz();
+  const item = quizQuestions[quizIndex];
+  questionLocked = false;
+  questionTimer = 30;
+  document.querySelector("#question-progress").textContent = `Question ${quizIndex + 1} of ${quizQuestions.length}`;
+  document.querySelector("#quiz-progress").style.width = `${(quizIndex / quizQuestions.length) * 100}%`;
+  document.querySelector("#quiz-question").textContent = item.question;
+  document.querySelector("#quiz-timer").textContent = questionTimer;
+  document.querySelector("#question-points").textContent = "0";
+  document.querySelector("#quiz-streak").textContent = quizStreak;
+  document.querySelector("#session-points").textContent = quizScore;
+  document.querySelector("#quiz-message").textContent = "Choose the best answer.";
+  renderAnswerButtons(item);
+  timerHandle = setInterval(updateQuizTimer, 1000);
+}
+
+// Creates four colored answer buttons for the current question.
+function renderAnswerButtons(item) {
+  const grid = document.querySelector("#answer-grid");
+  grid.innerHTML = "";
+  item.choices.forEach((choice, index) => {
+    const button = document.createElement("button");
+    button.className = `answer-button answer-${index}`;
+    button.type = "button";
+    button.innerHTML = `<span>${"ABCD"[index]}</span><strong>${escapeText(choice)}</strong>`;
+    button.addEventListener("click", () => answerQuestion(index));
+    grid.append(button);
+  });
+}
+
+// Counts down once each second and handles a timeout.
+function updateQuizTimer() {
+  questionTimer -= 1;
+  document.querySelector("#quiz-timer").textContent = questionTimer;
+  if (questionTimer <= 0) answerQuestion(-1);
+}
+
+// Scores an answer and advances after a short feedback pause.
+function answerQuestion(selectedIndex) {
+  if (questionLocked) return;
+  questionLocked = true;
+  clearInterval(timerHandle);
+  const item = quizQuestions[quizIndex];
+  const correct = selectedIndex === Number(item.answer);
+  const points = correct ? (quizStreak > 0 ? 120 : pointsForTime(questionTimer)) : 0;
+  quizStreak = correct ? quizStreak + 1 : 0;
+  quizScore += points;
+  document.querySelector("#question-points").textContent = points;
+  document.querySelector("#quiz-streak").textContent = quizStreak;
+  document.querySelector("#session-points").textContent = quizScore;
+  document.querySelector("#quiz-message").textContent = correct ? `Correct! You earned ${points} points.` : selectedIndex < 0 ? "Time is up. No points this time." : "Not quite. No points this time.";
+  document.querySelectorAll(".answer-button").forEach((button, index) => {
+    button.disabled = true;
+    if (index === Number(item.answer)) button.classList.add("answer-correct");
+    if (index === selectedIndex && !correct) button.classList.add("answer-wrong");
+  });
+  window.setTimeout(() => { quizIndex += 1; showQuizQuestion(); }, 1200);
+}
+
+// Returns the speed points for a correct answer.
+function pointsForTime(secondsLeft) {
+  if (secondsLeft >= 21) return 100;
+  if (secondsLeft >= 11) return 75;
+  if (secondsLeft >= 6) return 50;
+  if (secondsLeft >= 1) return 25;
+  return 0;
+}
+
+// Saves the finished quiz points and returns to the home page.
+function finishQuiz() {
+  clearInterval(timerHandle);
+  totalPoints += quizScore;
+  localStorage.setItem(storageKeys.points, String(totalPoints));
+  document.querySelector("#total-points").textContent = totalPoints.toLocaleString();
+  document.querySelector("#quiz-progress").style.width = "100%";
+  document.querySelector("#question-progress").textContent = "Quiz complete";
+  document.querySelector("#quiz-question").textContent = `Nice work! You scored ${quizScore} points.`;
+  document.querySelector("#answer-grid").innerHTML = "";
+  document.querySelector("#quiz-message").textContent = "Your points have been added to your total.";
+  document.querySelector("#quiz-timer").textContent = "✓";
+  document.querySelector("#question-points").textContent = quizScore;
+}
+
+// Returns from the quiz screen to the home page.
+function showHome() {
+  clearInterval(timerHandle);
+  document.querySelector("#quiz-screen").hidden = true;
+  document.querySelector("#home").hidden = false;
 }
 
 // Refreshes dashboard data when another page changes saved values.

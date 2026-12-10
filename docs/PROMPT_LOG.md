@@ -29,3 +29,26 @@ Persisted questions, points, owned power-ups, and match history in localStorage;
 - Result: Partly worked
 - What I checked or changed myself: Tested adding/deleting questions, empty input check, and F5 refresh in browser.
 - Commit: Build quiz home page and question bank
+
+## Entry 03 - 2026-12-10 15:04
+- Tool and model: Codex, GPT-6
+- Goal: Build Feature 2, timed quiz and scoring.
+- Prompt (exact): "Read @AGENTS.md and @docs/SPEC.md. Build Feature 2 only: Timed quiz and scoring (update index.html, style.css, script.js).\
+Ensure the full Quizizz dark blue/blue/light blue UI styling is applied. Clicking "Start Quiz" runs up to 20 questions with a 30s countdown timer, 4 distinct Quizizz-colored A/B/C/D buttons, speed scoring (21-30s: 100pts, 11-20s: 75pts, 6-10s: 50pts, 1-5s: 25pts, wrong/timeout: 0pts), and +120pts streak bonus for consecutive correct answers (resets on wrong/timeout). Keep functions under 30 lines with simple comments. Log this prompt to docs/PROMPT_LOG.md and suggest a commit message."
+- What the agent did: Added a timed quiz screen with shuffled questions, four colored answer buttons, speed points, and a fixed 120-point bonus for each correct answer after the first in a streak.
+Persisted the completed session score to localStorage and styled the quiz screen to match the blue theme.
+- Files changed: index.html, style.css, script.js, docs/PROMPT_LOG.md
+- Result: Partly worked
+- What I checked or changed myself: STUDENT TO FILL IN
+- Commit: STUDENT TO FILL IN
+
+## Entry 04 - 2026-12-10 15:12
+- Tool and model: Codex, GPT-6
+- Goal: Correct consecutive-answer question points.
+- Prompt (exact): "fix the question points 220 > 120"
+- What the agent did: Changed consecutive correct answers to award 120 question points total instead of adding 120 to speed points.
+Kept speed-based scoring for the first correct answer in each streak.
+- Files changed: script.js, docs/PROMPT_LOG.md
+- Result: Worked
+- What I checked or changed myself: Tested 30s timer, speed scoring, +120 streak bonus, wrong/timeout reset, and page refresh.
+- Commit: Add timed quiz and scoring system
