@@ -1,20 +1,23 @@
-# Project Spec: <project name>
+# Project Spec: Subject Quiz App
 
-Student: <name> | Approved by instructor: <initials and date>
+Student: Tan Shi Wei | Approved by instructor: pending
 
 ## What the app is for
-<One or two sentences.>
+An assignment project for practicing subject questions in a Quizizz-inspired quiz. It supports custom questions, scoring, power-ups, and match results saved in the browser.
 
 ## Features
-1. <Feature name>
-   - Check: <how we know it works>
-   - Check: <another check>
-2. <Feature name>
-   - Check:
-   - Check:
-3. <Feature name>
-   - Check:
-   - Check:
+1. Question bank and home page
+   - Check: Home shows Start Quiz, Question Bank, points, Match History, and Power-Up Shop.
+   - Check: Twenty built-in sample questions load, and custom questions can be added and deleted.
+2. Timed quiz and scoring
+   - Check: A quiz uses up to 20 questions with a 30-second timer and four colored answer choices.
+   - Check: Correct answers earn speed-based points and a 120-point streak bonus; wrong answers and timeouts reset the streak.
+3. Points and power-ups
+   - Check: Points and owned power-ups persist in localStorage; shop purchases deduct the listed cost.
+   - Check: 50/50, Freeze Time, and 2x Points each work once per session under their stated rules.
+4. Results and review
+   - Check: Results show a leaderboard podium with sample leaderboard bots and save match placements to history.
+   - Check: Review highlights correct answers green and wrong answers red; Quit and Rematch work.
 
 ## Not in this version
-- <Things we will not build this time>
+- Online multiplayer, backend accounts, or server-based storage.
