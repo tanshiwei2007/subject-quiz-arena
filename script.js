@@ -1,26 +1,3 @@
-const sampleQuestions = [
-  { question: "What is the largest planet in our solar system?", choices: ["Earth", "Jupiter", "Mars", "Venus"], answer: 1 },
-  { question: "What is 9 × 7?", choices: ["56", "63", "72", "49"], answer: 1 },
-  { question: "Which gas do plants absorb from the air?", choices: ["Oxygen", "Nitrogen", "Carbon dioxide", "Hydrogen"], answer: 2 },
-  { question: "What is the capital of Japan?", choices: ["Seoul", "Beijing", "Tokyo", "Bangkok"], answer: 2 },
-  { question: "How many sides does a hexagon have?", choices: ["Five", "Six", "Seven", "Eight"], answer: 1 },
-  { question: "Which ocean is the largest?", choices: ["Atlantic", "Indian", "Arctic", "Pacific"], answer: 3 },
-  { question: "What is H₂O commonly called?", choices: ["Salt", "Water", "Oxygen", "Sugar"], answer: 1 },
-  { question: "Which planet is known as the Red Planet?", choices: ["Mars", "Mercury", "Neptune", "Saturn"], answer: 0 },
-  { question: "How many minutes are in one hour?", choices: ["50", "100", "60", "30"], answer: 2 },
-  { question: "Which animal is a mammal?", choices: ["Shark", "Frog", "Dolphin", "Trout"], answer: 2 },
-  { question: "What is the freezing point of water in Celsius?", choices: ["0°", "10°", "32°", "100°"], answer: 0 },
-  { question: "Which continent is Egypt in?", choices: ["Asia", "Africa", "Europe", "South America"], answer: 1 },
-  { question: "What is the opposite of a synonym?", choices: ["Adjective", "Antonym", "Noun", "Verb"], answer: 1 },
-  { question: "How many colors are in a rainbow?", choices: ["Five", "Six", "Seven", "Eight"], answer: 2 },
-  { question: "Which instrument has black and white keys?", choices: ["Flute", "Piano", "Drum", "Violin"], answer: 1 },
-  { question: "What is the main source of Earth's energy?", choices: ["The Moon", "The Sun", "Wind", "The ocean"], answer: 1 },
-  { question: "Which shape has three sides?", choices: ["Square", "Circle", "Triangle", "Pentagon"], answer: 2 },
-  { question: "What is the past tense of 'go'?", choices: ["Goed", "Gone", "Went", "Going"], answer: 2 },
-  { question: "Which part of a plant takes in water?", choices: ["Flower", "Leaf", "Stem", "Root"], answer: 3 },
-  { question: "How many days are in a leap year?", choices: ["364", "365", "366", "367"], answer: 2 }
-];
-
 const storageKeys = { questions: "quizQuestions", points: "quizPoints", powerUps: "quizPowerUps", history: "quizMatchHistory", rooms: "quizRooms", character: "quizCharacter", matchCount: "quizMatchCount", accounts: "quizAccounts", session: "quizSignedInEmail", darkMode: "quizDarkMode" };
 let questions = loadQuestions();
 let totalPoints = readNumber(storageKeys.points);
