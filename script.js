@@ -77,6 +77,19 @@ function openApp() {
   localStorage.setItem("quizPlayerName", activeAccount.name);
 }
 
+// Opens registration again from the signed-in app.
+function returnToRegister() {
+  clearInterval(timerHandle);
+  document.querySelector("#profile-modal").hidden = true;
+  document.querySelector("#home").hidden = true;
+  document.querySelector("#quiz-screen").hidden = true;
+  document.querySelector("#results-screen").hidden = true;
+  document.querySelector("#profile-open").hidden = true;
+  document.querySelector("#auth-screen").hidden = false;
+  document.querySelector("#register-form").reset();
+  showAuthView("register");
+}
+
 // Shows the current account profile and avatar.
 function openProfile() {
   document.querySelector("#profile-name").value = activeAccount.name;
@@ -415,6 +428,7 @@ function initializeAuth() {
   document.querySelector("#register-form").addEventListener("submit", registerAccount);
   document.querySelector("#login-form").addEventListener("submit", loginAccount);
   document.querySelector("#show-register").addEventListener("click", () => showAuthView("register"));
+  document.querySelector("#register-from-profile").addEventListener("click", returnToRegister);
   document.querySelector("#show-login").addEventListener("click", () => showAuthView("login"));
   document.querySelector("#profile-open").addEventListener("click", openProfile);
   document.querySelector("#profile-close").addEventListener("click", () => { document.querySelector("#profile-modal").hidden = true; });

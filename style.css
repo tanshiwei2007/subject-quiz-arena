@@ -46,6 +46,9 @@ body {
   width: 100%;
   max-width: 100%;
   overflow-x: hidden;
+  overflow-y: auto;
+  min-height: 100%;
+  height: auto;
   background: #f4f8ff;
 }
 

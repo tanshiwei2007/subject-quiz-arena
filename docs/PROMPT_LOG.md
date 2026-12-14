@@ -42,6 +42,17 @@ Persisted the completed session score to localStorage and styled the quiz screen
 - What I checked or changed myself: STUDENT TO FILL IN
 - Commit: STUDENT TO FILL IN
 
+## Entry 18 - 2026-12-14 21:00
+- Tool and model: Codex, GPT-6
+- Goal: Restore access to the register page and make the home page scroll.
+- Prompt (exact): "where is my register page? can you bring me back register page? then what dosent work by home page l cannot scroll down can you help me to fix?"
+- What the agent did: Fixed the register view markup and added a Profile action to return to registration.
+Restored normal vertical scrolling for the document and removed the Ionic fixed-page class from the body.
+- Files changed: index.html, script.js, style.css, docs/PROMPT_LOG.md
+- Result: Worked; JavaScript syntax and diff whitespace checks passed. Browser testing was not run.
+- What I checked or changed myself: STUDENT TO FILL IN
+- Commit: STUDENT TO FILL IN
+
 ## Entry 04 - 2026-12-10 15:12
 - Tool and model: Codex, GPT-6
 - Goal: Correct consecutive-answer question points.
