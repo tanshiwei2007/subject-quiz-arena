@@ -27,6 +27,17 @@ let activeAccount = null;
 // Returns the saved accounts or an empty list.
 function loadAccounts() { return readList(storageKeys.accounts); }
 
+// Copies values from Ionic controls for existing form logic.
+function connectIonicInputs() {
+  document.querySelectorAll("ion-input, ion-textarea, ion-select").forEach((control) => {
+    control.addEventListener("ionInput", (event) => { control.value = event.detail.value ?? ""; });
+    control.addEventListener("ionChange", (event) => { control.value = event.detail.value ?? ""; });
+  });
+  document.querySelectorAll("ion-checkbox, ion-toggle").forEach((control) => {
+    control.addEventListener("ionChange", (event) => { control.checked = event.detail.checked; });
+  });
+}
+
 // Switches between login and register screens.
 function showAuthView(view) {
   ["login", "register"].forEach((name) => {
@@ -76,6 +87,7 @@ function openApp() {
   updateProfileAvatars();
   localStorage.setItem("quizPlayerName", activeAccount.name);
   document.querySelector(".bottom-tabs").hidden = false;
+  document.querySelector("#profile-modal").dismiss();
 }
 
 // Shows only the selected section and updates the tab highlight.
@@ -90,7 +102,7 @@ function selectHomeTab(tabName) {
   document.querySelectorAll("[data-tab]").forEach((button) => {
     const active = button.dataset.tab === tabName && button.matches(".tab-button, .top-nav a");
     button.classList.toggle("active", active);
-    if (button.matches("a")) active ? button.setAttribute("aria-current", "page") : button.removeAttribute("aria-current");
+    if (button.matches("a, ion-segment-button")) active ? button.setAttribute("aria-current", "page") : button.removeAttribute("aria-current");
   });
   target.scrollIntoView({ behavior: "smooth", block: "start" });
 }
@@ -98,7 +110,7 @@ function selectHomeTab(tabName) {
 // Opens registration again from the signed-in app.
 function returnToRegister() {
   clearInterval(timerHandle);
-  document.querySelector("#profile-modal").hidden = true;
+  document.querySelector("#profile-modal").dismiss();
   document.querySelector("#home").hidden = true;
   document.querySelector("#quiz-screen").hidden = true;
   document.querySelector("#results-screen").hidden = true;
@@ -115,7 +127,7 @@ function openProfile() {
   document.querySelector("#profile-phone").value = activeAccount.phone || "";
   document.querySelector("#profile-photo-preview").src = activeAccount.avatar || "profile.jpg";
   document.querySelector("#dark-mode-toggle").checked = localStorage.getItem(storageKeys.darkMode) === "true";
-  document.querySelector("#profile-modal").hidden = false;
+  document.querySelector("#profile-modal").present();
 }
 
 // Saves editable account profile settings.
@@ -146,7 +158,7 @@ function updateProfileAvatars() {
 
 // Previews a selected photo before the profile is saved.
 function previewProfilePhoto(event) {
-  const file = event.target.files[0];
+  const file = event.target.files?.[0] || event.detail?.files?.[0];
   if (!file) return;
   if (!file.type.startsWith("image/")) {
     document.querySelector("#profile-message").textContent = "Choose an image file.";
@@ -163,16 +175,17 @@ function previewProfilePhoto(event) {
 
 // Applies the saved pure black dark mode setting.
 function toggleDarkMode(event) {
-  localStorage.setItem(storageKeys.darkMode, String(event.target.checked));
-  document.body.classList.toggle("dark-mode", event.target.checked);
+  const enabled = event.detail?.checked ?? event.target.checked;
+  localStorage.setItem(storageKeys.darkMode, String(enabled));
+  document.body.classList.toggle("dark-mode", enabled);
 }
 
 // Signs out after the custom confirmation is accepted.
 function logout() {
   clearInterval(timerHandle);
   localStorage.removeItem(storageKeys.session);
-  document.querySelector("#logout-modal").hidden = true;
-  document.querySelector("#profile-modal").hidden = true;
+  document.querySelector("#logout-modal").dismiss();
+  document.querySelector("#profile-modal").dismiss();
   document.querySelector("#profile-open").hidden = true;
   document.querySelector("#home").hidden = true;
   document.querySelector("#quiz-screen").hidden = true;
@@ -207,7 +220,7 @@ function characterSvg() {
 
 // Saves character choices and refreshes all visible avatars.
 function saveCharacter() {
-  character = { gender: document.querySelector("#character-gender").value, skin: document.querySelector("#character-skin").value, top: document.querySelector("#character-top").value, bottom: document.querySelector("#character-bottom").value, hat: document.querySelector("#character-hat").checked, glasses: document.querySelector("#character-glasses").checked, shoes: document.querySelector("#character-shoes").checked };
+  character = { gender: document.querySelector("#character-gender").value || "", skin: document.querySelector("#character-skin").value || "beige", top: document.querySelector("#character-top").value || "", bottom: document.querySelector("#character-bottom").value || "", hat: document.querySelector("#character-hat").checked, glasses: document.querySelector("#character-glasses").checked, shoes: document.querySelector("#character-shoes").checked };
   localStorage.setItem(storageKeys.character, JSON.stringify(character));
   document.querySelector("#character-avatar").innerHTML = characterSvg();
   document.querySelector("#character-message").textContent = character.gender && character.top && character.bottom ? "Your character is ready to play!" : "Choose gender, shirt, and pants to unlock play.";
@@ -404,6 +417,7 @@ function escapeText(value) {
 
 // Initializes the home page and its controls.
 function initializeHome() {
+  connectIonicInputs();
   document.querySelectorAll("[data-tab]").forEach((button) => button.addEventListener("click", (event) => {
     event.preventDefault();
     selectHomeTab(button.dataset.tab);
@@ -416,11 +430,11 @@ function initializeHome() {
   document.querySelector("#question-form").addEventListener("submit", addQuestion);
   document.querySelector("#question-list").addEventListener("click", deleteQuestion);
   document.querySelector("#start-quiz").addEventListener("click", startQuiz);
-  ["#character-gender", "#character-skin", "#character-top", "#character-bottom", "#character-hat", "#character-glasses", "#character-shoes"].forEach((selector) => document.querySelector(selector).addEventListener("change", saveCharacter));
+  ["#character-gender", "#character-skin", "#character-top", "#character-bottom", "#character-hat", "#character-glasses", "#character-shoes"].forEach((selector) => document.querySelector(selector).addEventListener("ionChange", saveCharacter));
   document.querySelector("#history-list").addEventListener("click", deleteMatch);
   document.querySelector("#history-toggle").addEventListener("click", toggleHistory);
   document.querySelector("#character-gender").value = character.gender;
-  document.querySelector("#character-skin").value = character.skin;
+  document.querySelector("#character-skin").value = character.skin || "beige";
   document.querySelector("#character-top").value = character.top;
   document.querySelector("#character-bottom").value = character.bottom;
   document.querySelector("#character-hat").checked = character.hat;
@@ -454,16 +468,17 @@ function initializeAuth() {
   document.querySelector("#show-register").addEventListener("click", () => showAuthView("register"));
   document.querySelector("#show-login").addEventListener("click", () => showAuthView("login"));
   document.querySelector("#profile-open").addEventListener("click", openProfile);
-  document.querySelector("#profile-close").addEventListener("click", () => { document.querySelector("#profile-modal").hidden = true; });
+  document.querySelector("#profile-close").addEventListener("click", () => document.querySelector("#profile-modal").dismiss());
   document.querySelector("#profile-back-home").addEventListener("click", () => {
-    document.querySelector("#profile-modal").hidden = true;
+    document.querySelector("#profile-modal").dismiss();
     selectHomeTab("home");
   });
   document.querySelector("#profile-form").addEventListener("submit", saveProfile);
-  document.querySelector("#profile-photo-file").addEventListener("change", previewProfilePhoto);
-  document.querySelector("#dark-mode-toggle").addEventListener("change", toggleDarkMode);
-  document.querySelector("#logout-open").addEventListener("click", () => { document.querySelector("#logout-modal").hidden = false; });
-  document.querySelector("#logout-cancel").addEventListener("click", () => { document.querySelector("#logout-modal").hidden = true; });
+  document.querySelector("#profile-photo-trigger").addEventListener("click", () => document.querySelector("#profile-photo-file").getInputElement().then((input) => input.click()));
+  document.querySelector("#profile-photo-file").addEventListener("ionChange", previewProfilePhoto);
+  document.querySelector("#dark-mode-toggle").addEventListener("ionChange", toggleDarkMode);
+  document.querySelector("#logout-open").addEventListener("click", () => document.querySelector("#logout-modal").present());
+  document.querySelector("#logout-cancel").addEventListener("click", () => document.querySelector("#logout-modal").dismiss());
   document.querySelector("#logout-confirm").addEventListener("click", logout);
   document.body.classList.toggle("dark-mode", localStorage.getItem(storageKeys.darkMode) === "true");
   const signedInEmail = localStorage.getItem(storageKeys.session);
