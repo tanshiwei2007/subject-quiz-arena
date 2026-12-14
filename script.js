@@ -75,6 +75,19 @@ function openApp() {
   document.querySelector("#player-name").value = activeAccount.name;
   updateProfileAvatars();
   localStorage.setItem("quizPlayerName", activeAccount.name);
+  document.querySelector(".bottom-tabs").hidden = false;
+}
+
+// Shows the selected home tab and scrolls back to its start.
+function selectHomeTab(tabName) {
+  const target = tabName === "home" ? document.querySelector("#home .hero") : document.getElementById(tabName);
+  document.querySelectorAll("[data-tab]").forEach((button) => {
+    const active = button.dataset.tab === tabName;
+    button.classList.toggle("active", active);
+    if (button.matches("a")) active ? button.setAttribute("aria-current", "page") : button.removeAttribute("aria-current");
+  });
+  if (tabName === "home") document.querySelector("ion-content").scrollToTop(300);
+  else target.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 // Opens registration again from the signed-in app.
@@ -386,6 +399,11 @@ function escapeText(value) {
 
 // Initializes the home page and its controls.
 function initializeHome() {
+  document.querySelectorAll("[data-tab]").forEach((button) => button.addEventListener("click", (event) => {
+    event.preventDefault();
+    selectHomeTab(button.dataset.tab);
+  }));
+  document.querySelector(".bottom-tabs").hidden = true;
   document.querySelector("#total-points").textContent = totalPoints.toLocaleString();
   renderQuestions();
   renderHistory();
@@ -476,6 +494,7 @@ function launchQuiz() {
   doubleSeconds = 0;
   document.querySelector("#home").hidden = true;
   document.querySelector("#quiz-screen").hidden = false;
+  document.querySelector(".bottom-tabs").hidden = true;
   showQuizQuestion();
 }
 
@@ -703,6 +722,7 @@ function renderResults() {
   document.querySelector("#home").hidden = true;
   document.querySelector("#quiz-screen").hidden = true;
   document.querySelector("#results-screen").hidden = false;
+  document.querySelector(".bottom-tabs").hidden = true;
   document.querySelector("#review-panel").hidden = true;
   renderHistory();
 }
@@ -745,6 +765,7 @@ function showHome() {
   document.querySelector("#results-screen").hidden = true;
   document.querySelector("#quiz-screen").hidden = true;
   document.querySelector("#home").hidden = false;
+  document.querySelector(".bottom-tabs").hidden = false;
 }
 
 // Refreshes dashboard data when another page changes saved values.

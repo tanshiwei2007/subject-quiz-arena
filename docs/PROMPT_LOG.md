@@ -238,3 +238,14 @@ Removed the external EmailJS CDN script and kept the existing quiz logic and loc
 - Result: Partly worked; Ionic packages could not be installed because npm install stalled without output. Syntax and diff checks passed.
 - What I checked or changed myself: STUDENT TO FILL IN
 - Commit: STUDENT TO FILL IN
+
+## Entry 19 - 2026-12-14 21:00
+- Tool and model: Codex, GPT-6
+- Goal: Add page scrolling and tab navigation.
+- Prompt (exact): "l want a scroll and tabs"
+- What the agent did: Configured Ionic content to fill the screen and scroll vertically.
+Added desktop section links and a fixed bottom tab bar that scrolls to the Home, Question Bank, History, and Shop sections.
+- Files changed: index.html, style.css, script.js, docs/PROMPT_LOG.md
+- Result: Partly worked; JavaScript syntax and diff whitespace checks passed, but browser interaction, input, and refresh checks were not run.
+- What I checked or changed myself: STUDENT TO FILL IN
+- Commit: STUDENT TO FILL IN

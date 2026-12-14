@@ -18,11 +18,11 @@
     <a class="brand" href="#home" aria-label="Subject Quiz Arena home">
       <span class="brand-mark">QA</span> Quiz Arena</a>
 
-    <nav aria-label="Main navigation">
-      <a href="#home">Home</a>
-      <a href="#question-bank">Question Bank</a>
-      <a href="#match-history">Match History</a>
-      <a href="#power-up-shop">Power-Up Shop</a>
+    <nav class="top-nav" aria-label="Main navigation">
+      <a href="#home" data-tab="home" class="active" aria-current="page">Home</a>
+      <a href="#question-bank" data-tab="question-bank">Question Bank</a>
+      <a href="#match-history" data-tab="match-history">Match History</a>
+      <a href="#power-up-shop" data-tab="power-up-shop">Power-Up Shop</a>
     </nav>
 
     <button id="profile-open" class="profile-open" type="button" hidden>
@@ -380,6 +380,13 @@
 
     <footer>Made for curious minds <span>✦</span></footer>
   </main>
+
+  <ion-tab-bar class="bottom-tabs" aria-label="App tabs">
+    <button class="tab-button active" data-tab="home" type="button">⌂<span>Home</span></button>
+    <button class="tab-button" data-tab="question-bank" type="button">☷<span>Questions</span></button>
+    <button class="tab-button" data-tab="match-history" type="button">↗<span>History</span></button>
+    <button class="tab-button" data-tab="power-up-shop" type="button">✦<span>Shop</span></button>
+  </ion-tab-bar>
 
 
   <main id="results-screen" class="results-screen" hidden>

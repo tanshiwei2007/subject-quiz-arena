@@ -37,6 +37,13 @@ ion-card {
 
 ion-content {
   --background: #f4f8ff;
+  height: 100vh;
+  display: block;
+}
+
+ion-app {
+  height: 100vh;
+  overflow: hidden;
 }
 
 html,
@@ -100,6 +107,42 @@ body {
 .topbar nav a:hover {
   color: var(--blue);
 }
+
+.topbar nav a.active { color: var(--blue); }
+
+.bottom-tabs {
+  position: fixed;
+  z-index: 20;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 8px 12px max(8px, env(safe-area-inset-bottom));
+  background: #fff;
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -5px 20px #102b6810;
+}
+
+.tab-button {
+  display: flex;
+  min-width: 76px;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  border: 0;
+  border-radius: 10px;
+  padding: 6px 12px;
+  background: transparent;
+  color: #667695;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.tab-button span { font-size: 10px; font-weight: 700; }
+.tab-button.active { color: var(--blue); background: #edf2ff; }
+.tab-content { min-height: calc(100vh - 76px); padding-bottom: 80px; }
 
 main {
   max-width: 1120px;
@@ -1455,6 +1498,10 @@ footer span {
     white-space: nowrap;
     font-size: 11px;
   }
+
+  .top-nav { display: none !important; }
+  .bottom-tabs { justify-content: space-around; gap: 0; }
+  .tab-button { min-width: 0; flex: 1; }
 
   .hero {
     height: auto;
