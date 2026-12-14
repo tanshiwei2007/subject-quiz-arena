@@ -1,14 +1,15 @@
 # Subject Quiz Arena
 
-Subject Quiz Arena is a browser-based practice quiz for Tan Shi Wei's diploma project. It lets players manage subject questions, play timed quizzes, earn points, buy power-ups, and review match results. Questions, points, power-ups, and match history are saved in the browser.
+Subject Quiz Arena is an Ionic Core web app for Tan Shi Wei's diploma project. It lets players manage subject questions, play timed quizzes, earn points, buy power-ups, and review match results. Questions, points, power-ups, and match history are saved in the browser.
 
 ## How to run it locally
 
-1. Open the project folder in File Explorer.
-2. Double-click `index.html`, or right-click it and choose a browser such as Chrome.
-3. Add or remove questions in the Question Bank, then choose **Start Quiz**.
+1. Install Node.js.
+2. Open a terminal in the project folder and run `npm install` once.
+3. Run `npm start` and open `http://localhost:4173` in a browser.
+4. Add or remove questions in the Question Bank, then choose **Start Quiz**.
 
-No installation, server, build step, or internet connection is needed.
+Ionic Core is installed locally in the project; the app does not load a CDN.
 
 ## Features
 
@@ -20,4 +21,4 @@ No installation, server, build step, or internet connection is needed.
 
 ## Built with
 
-Plain HTML, CSS, and JavaScript. See [docs/SPEC.md](docs/SPEC.md), [docs/TESTS.md](docs/TESTS.md), and [docs/CODE_EXPLAINED.md](docs/CODE_EXPLAINED.md) for the specification, test record, and beginner-friendly code guide.
+Ionic Core web components with plain HTML, CSS, and JavaScript. See [docs/SPEC.md](docs/SPEC.md), [docs/TESTS.md](docs/TESTS.md), and [docs/CODE_EXPLAINED.md](docs/CODE_EXPLAINED.md) for the specification, test record, and beginner-friendly code guide.

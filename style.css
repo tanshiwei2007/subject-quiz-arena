@@ -16,6 +16,29 @@
   box-sizing: border-box;
 }
 
+ion-app {
+  display: block;
+  min-height: 100vh;
+  color: inherit;
+  font-family: inherit;
+}
+
+ion-button {
+  --border-radius: 12px;
+  font-weight: 700;
+  text-transform: none;
+}
+
+ion-card {
+  margin: 0;
+  border-radius: 18px;
+  box-shadow: 0 12px 35px rgb(16 43 104 / 9%);
+}
+
+ion-content {
+  --background: #f4f8ff;
+}
+
 html,
 body {
   margin: 0;

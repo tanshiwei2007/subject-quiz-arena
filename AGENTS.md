@@ -5,8 +5,9 @@
 - Student: Tan Shi Wei. This is a diploma assessment. The student must be able to explain every line, so keep the code simple.
 
 ## Tech rules
-- Plain HTML, CSS and JavaScript only. No frameworks, no libraries, no CDN links, no build step.
-- Three code files: index.html (structure), style.css (look), script.js (logic). Ask before creating any other code file.
+- Build the app with Ionic Core web components, plain HTML, CSS, and JavaScript. Do not add a framework or use CDN links.
+- Keep index.html (structure), style.css (look), and script.js (logic) as the three app code files. Dependency manifests and locally installed packages are allowed.
+- Use a small local development server to serve the Ionic package. Keep app data in localStorage and do not add a backend.
 - Save data in the browser with localStorage. No backend or database unless the student asks.
 
 ## Code style

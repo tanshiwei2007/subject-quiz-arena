@@ -216,3 +216,14 @@ Updated the EmailJS service ID and reset the verification forms when a new reque
 - Result: Partly worked; static checks passed, but live email delivery requires the configured template ID and public key.
 - What I checked or changed myself: STUDENT TO FILL IN
 - Commit: STUDENT TO FILL IN
+
+## Entry 17 - 2026-12-14 00:00
+- Tool and model: Codex, GPT-6
+- Goal: Convert the existing quiz app to Ionic.
+- Prompt (exact): "convert to ionic app"
+- What the agent did: Updated project rules and added Ionic Core app markup, local component styles, a package manifest, and local server instructions.
+Removed the external EmailJS CDN script and kept the existing quiz logic and localStorage behavior.
+- Files changed: AGENTS.md, README.md, index.html, style.css, script.js, package.json, docs/PROMPT_LOG.md
+- Result: Partly worked; Ionic packages could not be installed because npm install stalled without output. Syntax and diff checks passed.
+- What I checked or changed myself: STUDENT TO FILL IN
+- Commit: STUDENT TO FILL IN

@@ -5,9 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Subject Quiz Arena</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="node_modules/@ionic/core/css/core.css">
+  <link rel="stylesheet" href="node_modules/@ionic/core/css/normalize.css">
+  <link rel="stylesheet" href="node_modules/@ionic/core/css/structure.css">
 </head>
 
-<body>
+<body class="ion-page">
+
+  <ion-app>
 
   <header class="topbar">
     <a class="brand" href="#home" aria-label="Subject Quiz Arena home">
@@ -428,7 +433,8 @@
     </section>
   </main>
   
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  </ion-app>
+  <script type="module" src="node_modules/@ionic/core/dist/ionic/ionic.esm.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

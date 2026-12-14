@@ -761,4 +761,4 @@ function calculateWinRate(history) {
   return Math.round((wins / history.length) * 100);
 }
 
-initializeHome();
+document.addEventListener("DOMContentLoaded", initializeHome, { once: true });
