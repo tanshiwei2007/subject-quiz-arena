@@ -455,6 +455,10 @@ function initializeAuth() {
   document.querySelector("#show-login").addEventListener("click", () => showAuthView("login"));
   document.querySelector("#profile-open").addEventListener("click", openProfile);
   document.querySelector("#profile-close").addEventListener("click", () => { document.querySelector("#profile-modal").hidden = true; });
+  document.querySelector("#profile-back-home").addEventListener("click", () => {
+    document.querySelector("#profile-modal").hidden = true;
+    selectHomeTab("home");
+  });
   document.querySelector("#profile-form").addEventListener("submit", saveProfile);
   document.querySelector("#profile-photo-file").addEventListener("change", previewProfilePhoto);
   document.querySelector("#dark-mode-toggle").addEventListener("change", toggleDarkMode);

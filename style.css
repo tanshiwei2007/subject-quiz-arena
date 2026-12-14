@@ -61,6 +61,13 @@ ion-app {
   background: #f4f8ff;
 }
 
+.profile-bottom-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+}
+
 .topbar {
   height: 76px;
   background: white;
