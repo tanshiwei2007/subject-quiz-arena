@@ -1141,6 +1141,15 @@ footer span {
   white-space: nowrap;
 }
 
+.shop-shortcut {
+  border: 0;
+  border-radius: 9px;
+  padding: 10px 14px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
 .profile-open img {
   width: 32px;
   height: 32px;
@@ -1486,6 +1495,8 @@ footer span {
     padding: 5px 10px 5px 5px;
     font-size: 12px;
   }
+
+  .shop-shortcut { order: 2; margin-left: auto; padding: 8px 10px; font-size: 12px; }
 
   .topbar nav {
     order: 3;

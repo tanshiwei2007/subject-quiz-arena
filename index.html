@@ -15,7 +15,7 @@
   <ion-app>
 <ion-content>
   <header class="topbar">
-    <a class="brand" href="#home" aria-label="Subject Quiz Arena home">
+    <a class="brand" href="#home" data-tab="home" aria-label="Subject Quiz Arena home">
       <span class="brand-mark">QA</span> Quiz Arena</a>
 
     <nav class="top-nav" aria-label="Main navigation">
@@ -25,6 +25,7 @@
       <a href="#power-up-shop" data-tab="power-up-shop">Shop</a>
     </nav>
 
+    <button class="button button-blue shop-shortcut" data-tab="power-up-shop" type="button" aria-label="Open Power-up Shop">🛒 Shop</button>
     <button id="profile-open" class="profile-open" type="button" hidden>
       <img id="header-avatar" src="profile.jpg" alt=""> Profile</button>
 

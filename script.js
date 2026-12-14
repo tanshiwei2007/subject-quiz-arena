@@ -81,14 +81,14 @@ function openApp() {
 // Shows only the selected section and updates the tab highlight.
 function selectHomeTab(tabName) {
   const sections = ["character-creator", "rooms", "question-bank", "power-up-shop"];
-  document.querySelector("[data-home-section]").hidden = tabName !== "home";
+  document.querySelector("[data-home-section]").hidden = false;
   sections.forEach((id) => {
     const section = document.getElementById(id);
     if (section) section.hidden = id !== tabName;
   });
-  const target = document.getElementById(tabName) || document.querySelector("#home .hero");
+  const target = tabName === "home" ? document.querySelector("#home .hero") : document.getElementById(tabName);
   document.querySelectorAll("[data-tab]").forEach((button) => {
-    const active = button.dataset.tab === tabName;
+    const active = button.dataset.tab === tabName && button.matches(".tab-button, .top-nav a");
     button.classList.toggle("active", active);
     if (button.matches("a")) active ? button.setAttribute("aria-current", "page") : button.removeAttribute("aria-current");
   });
@@ -408,7 +408,7 @@ function initializeHome() {
     event.preventDefault();
     selectHomeTab(button.dataset.tab);
   }));
-  selectHomeTab("character-creator");
+  selectHomeTab("home");
   document.querySelector(".bottom-tabs").hidden = true;
   document.querySelector("#total-points").textContent = totalPoints.toLocaleString();
   renderQuestions();
