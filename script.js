@@ -78,16 +78,21 @@ function openApp() {
   document.querySelector(".bottom-tabs").hidden = false;
 }
 
-// Shows the selected home tab and scrolls back to its start.
+// Shows only the selected section and updates the tab highlight.
 function selectHomeTab(tabName) {
-  const target = tabName === "home" ? document.querySelector("#home .hero") : document.getElementById(tabName);
+  const sections = ["character-creator", "rooms", "question-bank", "power-up-shop"];
+  document.querySelector("[data-home-section]").hidden = tabName !== "home";
+  sections.forEach((id) => {
+    const section = document.getElementById(id);
+    if (section) section.hidden = id !== tabName;
+  });
+  const target = document.getElementById(tabName) || document.querySelector("#home .hero");
   document.querySelectorAll("[data-tab]").forEach((button) => {
     const active = button.dataset.tab === tabName;
     button.classList.toggle("active", active);
     if (button.matches("a")) active ? button.setAttribute("aria-current", "page") : button.removeAttribute("aria-current");
   });
-  if (tabName === "home") document.querySelector("ion-content").scrollToTop(300);
-  else target.scrollIntoView({ behavior: "smooth", block: "start" });
+  target.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 // Opens registration again from the signed-in app.
@@ -403,6 +408,7 @@ function initializeHome() {
     event.preventDefault();
     selectHomeTab(button.dataset.tab);
   }));
+  selectHomeTab("character-creator");
   document.querySelector(".bottom-tabs").hidden = true;
   document.querySelector("#total-points").textContent = totalPoints.toLocaleString();
   renderQuestions();

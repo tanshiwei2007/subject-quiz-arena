@@ -249,3 +249,14 @@ Added desktop section links and a fixed bottom tab bar that scrolls to the Home,
 - Result: Partly worked; JavaScript syntax and diff whitespace checks passed, but browser interaction, input, and refresh checks were not run.
 - What I checked or changed myself: STUDENT TO FILL IN
 - Commit: STUDENT TO FILL IN
+
+## Entry 20 - 2026-12-14 21:53
+- Tool and model: Codex, GPT-6
+- Goal: Change the app tabs to Character, Room, Question, and Shop.
+- Prompt (exact): "l want the tabs is like character, room, question and shop"
+- What the agent did: Replaced the Home, History, Questions, and Shop tabs with Character, Room, Question, and Shop.
+Updated tab navigation to show the selected section while keeping the home page accessible through the app brand and Start Quiz.
+- Files changed: index.html, script.js, docs/PROMPT_LOG.md
+- Result: Worked; JavaScript syntax and diff whitespace checks passed. Browser navigation and refresh were not exercised.
+- What I checked or changed myself: STUDENT TO FILL IN
+- Commit: STUDENT TO FILL IN
