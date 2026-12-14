@@ -446,7 +446,6 @@ function initializeAuth() {
   document.querySelector("#register-form").addEventListener("submit", registerAccount);
   document.querySelector("#login-form").addEventListener("submit", loginAccount);
   document.querySelector("#show-register").addEventListener("click", () => showAuthView("register"));
-  document.querySelector("#register-from-profile").addEventListener("click", returnToRegister);
   document.querySelector("#show-login").addEventListener("click", () => showAuthView("login"));
   document.querySelector("#profile-open").addEventListener("click", openProfile);
   document.querySelector("#profile-close").addEventListener("click", () => { document.querySelector("#profile-modal").hidden = true; });
