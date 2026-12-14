@@ -10,528 +10,131 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <ion-app>
+<ion-app>
+  <ion-header class="topbar">
+    <ion-toolbar>
+      <a class="brand" href="#home" data-tab="home" aria-label="Subject Quiz Arena home"><span class="brand-mark">QA</span> Quiz Arena</a>
+      <ion-title>Subject Quiz Arena</ion-title>
+      <ion-segment class="top-nav" aria-label="Main navigation">
+        <ion-segment-button href="#character-creator" data-tab="character-creator" class="active" aria-current="page">Character</ion-segment-button>
+        <ion-segment-button href="#rooms" data-tab="rooms">Room</ion-segment-button>
+        <ion-segment-button href="#question-bank" data-tab="question-bank">Question</ion-segment-button>
+        <ion-segment-button href="#power-up-shop" data-tab="power-up-shop">Shop</ion-segment-button>
+      </ion-segment>
+      <ion-button class="button button-blue shop-shortcut" data-tab="power-up-shop" aria-label="Open Power-up Shop">🛒 Shop</ion-button>
+      <ion-button id="profile-open" class="profile-open" hidden><img id="header-avatar" src="profile.jpg" alt=""> Profile</ion-button>
+    </ion-toolbar>
+  </ion-header>
 
-    <!-- Top Navigation Bar -->
-    <ion-header class="topbar">
-      <ion-toolbar>
-        <a class="brand" href="#home" data-tab="home" aria-label="Subject Quiz Arena home">
-          <span class="brand-mark">QA</span> Quiz Arena
-        </a>
-        <ion-title>Subject Quiz Arena</ion-title>
+  <ion-content>
+    <ion-grid id="auth-screen" class="auth-screen">
+      <ion-card class="auth-card panel"><ion-card-content>
+        <div id="login-view">
+          <p class="eyebrow">WELCOME BACK</p><h1>Login</h1>
+          <form id="login-form">
+            <ion-label>Email</ion-label><ion-input id="login-email" type="email" required></ion-input>
+            <ion-label>Password</ion-label><ion-input id="login-password" type="password" required></ion-input>
+            <p id="login-message" class="form-note" aria-live="polite"></p><ion-button class="button button-blue" type="submit">Login</ion-button>
+          </form><p><a href="#register" id="show-register">Not registered yet?</a></p>
+        </div>
+        <div id="register-view" hidden>
+          <p class="eyebrow">CREATE YOUR ACCOUNT</p><h1>Register</h1>
+          <form id="register-form">
+            <ion-label>Name</ion-label><ion-input id="register-name" required maxlength="40"></ion-input>
+            <ion-label>Email</ion-label><ion-input id="register-email" type="email" required></ion-input>
+            <ion-label>Password</ion-label><ion-input id="register-password" type="password" required minlength="6"></ion-input>
+            <ion-label>Confirm password</ion-label><ion-input id="register-confirm" type="password" required minlength="6"></ion-input>
+            <p id="register-message" class="form-note" aria-live="polite"></p><ion-button class="button button-blue" type="submit">Register</ion-button>
+          </form><p><a href="#login" id="show-login">Back to Login</a></p>
+        </div>
+      </ion-card-content></ion-card>
+    </ion-grid>
 
-        <ion-segment class="top-nav" aria-label="Main navigation">
-          <ion-segment-button href="#character-creator" data-tab="character-creator" class="active" aria-current="page">
-            Character
-          </ion-segment-button>
-          <ion-segment-button href="#rooms" data-tab="rooms">
-            Room
-          </ion-segment-button>
-          <ion-segment-button href="#question-bank" data-tab="question-bank">
-            Question
-          </ion-segment-button>
-          <ion-segment-button href="#power-up-shop" data-tab="power-up-shop">
-            Shop
-          </ion-segment-button>
-        </ion-segment>
+    <ion-modal id="profile-modal" class="dialog-backdrop" hidden>
+      <ion-card class="profile-dialog panel">
+        <ion-button class="dialog-close" id="profile-close" aria-label="Close profile">×</ion-button>
+        <div class="profile-banner"><img id="profile-photo-preview" class="profile-photo" src="profile.jpg" alt="Profile photo"></div>
+        <ion-card-header><ion-card-title>Profile settings</ion-card-title></ion-card-header><ion-card-content>
+          <form id="profile-form">
+            <ion-label>Name</ion-label><ion-input id="profile-name" required maxlength="40"></ion-input>
+            <ion-label>Email</ion-label><ion-input id="profile-email" type="email" required></ion-input>
+            <ion-label>Phone</ion-label><ion-input id="profile-phone" type="tel"></ion-input>
+            <ion-label for="profile-photo-file">Profile photo</ion-label><input id="profile-photo-file" type="file" accept="image/*">
+            <ion-item class="dark-toggle"><ion-toggle id="dark-mode-toggle">Dark Mode (pure black background)</ion-toggle></ion-item>
+            <p id="profile-message" class="form-note" aria-live="polite"></p><ion-button class="button button-blue" type="submit">Save Profile</ion-button>
+          </form>
+          <div class="profile-bottom-actions"><ion-button id="logout-open" class="button logout-button">Log out</ion-button><ion-button id="profile-back-home" class="button result-quit">← Back to Home</ion-button></div>
+        </ion-card-content>
+      </ion-card>
+    </ion-modal>
+    <ion-modal id="logout-modal" class="dialog-backdrop">
+      <ion-card class="confirm-dialog panel"><ion-card-header><ion-card-title>Log out?</ion-card-title></ion-card-header><ion-card-content>
+        <p>Are you sure you want to logout?</p><ion-button id="logout-cancel" class="button result-quit">Cancel</ion-button><ion-button id="logout-confirm" class="button logout-button">Logout</ion-button>
+      </ion-card-content></ion-card>
+    </ion-modal>
 
-        <ion-button class="button button-blue shop-shortcut" data-tab="power-up-shop" aria-label="Open Power-up Shop">
-          🛒 Shop
-        </ion-button>
-        <ion-button id="profile-open" class="profile-open" hidden>
-          <img id="header-avatar" src="profile.jpg" alt=""> Profile
-        </ion-button>
-      </ion-toolbar>
-    </ion-header>
+    <main id="home" hidden>
+      <section class="hero" data-home-section>
+        <div class="hero-copy"><p class="eyebrow">YOUR NEXT BIG BRAIN MOMENT</p><h1>Ready to play,<br><span>quiz champion?</span></h1><p>Pick up where you left off and put your subject knowledge to the test.</p><ion-button id="start-quiz" class="button button-light">Start Quiz <span aria-hidden="true">→</span></ion-button><p id="start-message" class="message" aria-live="polite"></p></div>
+        <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="floating-card card-a">A</div><div class="floating-card card-b">?</div><div class="hero-bolt">✦</div><div class="hero-trophy">🏆</div><div class="hero-spark">✧</div></div>
+        <div class="hero-stat"><span class="stat-icon">✦</span><span>YOUR TOTAL POINTS</span><strong id="total-points">0</strong></div>
+      </section>
 
-    <ion-content>
-
-      <!-- Authentication Screen (Login & Register) -->
-      <ion-grid id="auth-screen" class="auth-screen">
-        <ion-card class="auth-card panel">
-          <ion-card-content>
-
-            <!-- Login View -->
-            <div id="login-view">
-              <p class="eyebrow">WELCOME BACK</p>
-              <h1>Login</h1>
-              <form id="login-form">
-                <ion-label>Email</ion-label>
-                <ion-input id="login-email" type="email" required></ion-input>
-
-                <ion-label>Password</ion-label>
-                <ion-input id="login-password" type="password" required></ion-input>
-
-                <p id="login-message" class="form-note" aria-live="polite"></p>
-                <ion-button class="button button-blue" type="submit">Login</ion-button>
-              </form>
-              <p><a href="#register" id="show-register">Not registered yet?</a></p>
-            </div>
-
-            <!-- Register View -->
-            <div id="register-view" hidden>
-              <p class="eyebrow">CREATE YOUR ACCOUNT</p>
-              <h1>Register</h1>
-              <form id="register-form">
-                <ion-label>Name</ion-label>
-                <ion-input id="register-name" required maxlength="40"></ion-input>
-
-                <ion-label>Email</ion-label>
-                <ion-input id="register-email" type="email" required></ion-input>
-
-                <ion-label>Password</ion-label>
-                <ion-input id="register-password" type="password" required minlength="6"></ion-input>
-
-                <ion-label>Confirm password</ion-label>
-                <ion-input id="register-confirm" type="password" required minlength="6"></ion-input>
-
-                <p id="register-message" class="form-note" aria-live="polite"></p>
-                <ion-button class="button button-blue" type="submit">Register</ion-button>
-              </form>
-              <p><a href="#login" id="show-login">Back to Login</a></p>
-            </div>
-
-          </ion-card-content>
+      <section class="section character-section" id="character-creator"><div class="section-heading"><div><p class="eyebrow">MAKE YOUR PLAYER</p><h2>2D character creator</h2><p class="section-intro">Choose a gender, shirt, and pants before playing.</p></div></div>
+        <ion-card class="character-layout panel"><div class="character-preview"><div id="character-avatar" class="character-avatar" aria-label="Character preview"></div><p id="character-message" class="message" aria-live="polite">Choose gender, shirt, and pants to unlock play.</p></div>
+          <div class="character-options">
+            <ion-label for="character-gender">Gender</ion-label><ion-select id="character-gender"><ion-select-option value="">Choose gender</ion-select-option><ion-select-option value="male">Handsome style</ion-select-option><ion-select-option value="female">Pretty style</ion-select-option></ion-select>
+            <ion-label for="character-skin">Skin tone</ion-label><ion-select id="character-skin"><ion-select-option value="beige">Beige</ion-select-option><ion-select-option value="brown">Brown</ion-select-option><ion-select-option value="dark">Dark brown</ion-select-option></ion-select>
+            <ion-label for="character-top">Top (shirt) · required</ion-label><ion-select id="character-top"><ion-select-option value="">Choose a shirt</ion-select-option><ion-select-option value="blue">Sky blue hoodie</ion-select-option><ion-select-option value="coral">Coral jacket</ion-select-option><ion-select-option value="mint">Mint shirt</ion-select-option></ion-select>
+            <ion-label for="character-bottom">Bottom (pants) · required</ion-label><ion-select id="character-bottom"><ion-select-option value="">Choose pants</ion-select-option><ion-select-option value="navy">Navy pants</ion-select-option><ion-select-option value="purple">Purple pants</ion-select-option><ion-select-option value="teal">Teal pants</ion-select-option></ion-select>
+            <div class="character-checks"><ion-checkbox id="character-hat">Hat</ion-checkbox><ion-checkbox id="character-glasses">Glasses</ion-checkbox><ion-checkbox id="character-shoes">Shoes</ion-checkbox></div>
+          </div>
         </ion-card>
-      </ion-grid>
+      </section>
 
-      <!-- Profile Settings Modal -->
-      <ion-modal id="profile-modal" class="dialog-backdrop" hidden>
-        <ion-card class="profile-dialog panel">
-          <ion-button class="dialog-close" id="profile-close" aria-label="Close profile">×</ion-button>
+      <section class="section room-section" id="rooms"><div class="section-heading"><div><p class="eyebrow">PLAY TOGETHER</p><h2>Room code multiplayer</h2><p class="section-intro">Create a room or join one using its four digit code. Rooms sync between tabs in this browser.</p></div></div>
+        <div class="room-layout"><ion-card class="panel room-form"><ion-card-header><ion-card-title>Create or update a room</ion-card-title></ion-card-header><ion-card-content><form id="room-form" novalidate>
+          <ion-label for="player-name">Your name</ion-label><ion-input id="player-name" maxlength="24" placeholder="Enter your name"></ion-input><ion-label for="room-name">Room name</ion-label><ion-input id="room-name" maxlength="32" placeholder="Friday Quiz"></ion-input><ion-label for="room-code">4 digit room code</ion-label><ion-input id="room-code" inputmode="numeric" maxlength="4" placeholder="1234"></ion-input><p id="room-message" class="message" aria-live="polite"></p><ion-button id="save-room" class="button button-blue" type="submit">Create room</ion-button><ion-button id="delete-room" class="button result-quit" type="button" hidden>Delete room</ion-button>
+        </form></ion-card-content></ion-card>
+          <ion-card class="panel join-form"><ion-card-header><ion-card-title>Join a room</ion-card-title></ion-card-header><ion-card-content><form id="join-room-form" novalidate><ion-label for="join-name">Your name</ion-label><ion-input id="join-name" maxlength="24" placeholder="Enter your name"></ion-input><ion-label for="join-code">Room code</ion-label><ion-input id="join-code" inputmode="numeric" maxlength="4" placeholder="1234"></ion-input><p id="join-message" class="message" aria-live="polite"></p><ion-button class="button button-blue" type="submit">Join room</ion-button><div id="room-status" class="room-status"></div></form></ion-card-content></ion-card>
+        </div>
+      </section>
 
-          <div class="profile-banner">
-            <img id="profile-photo-preview" class="profile-photo" src="profile.jpg" alt="Profile photo">
-          </div>
+      <section class="section question-section" id="question-bank"><div class="section-heading"><div><p class="eyebrow">MAKE IT YOURS</p><h2>Question bank</h2><p class="section-intro">Add your own questions, or practice with the starter set.</p></div><span id="question-count" class="count-pill">0 questions</span></div>
+        <div class="bank-layout"><ion-card class="panel question-form"><ion-card-header><ion-card-title>Add a question</ion-card-title></ion-card-header><ion-card-content><form id="question-form" novalidate>
+          <ion-label for="question-text">Question</ion-label><ion-textarea id="question-text" rows="3" placeholder="Type your question here..."></ion-textarea>
+          <div class="choice-grid"><div><ion-label for="choice-a">Choice A</ion-label><ion-input id="choice-a" type="text" placeholder="Answer option"></ion-input></div><div><ion-label for="choice-b">Choice B</ion-label><ion-input id="choice-b" type="text" placeholder="Answer option"></ion-input></div><div><ion-label for="choice-c">Choice C</ion-label><ion-input id="choice-c" type="text" placeholder="Answer option"></ion-input></div><div><ion-label for="choice-d">Choice D</ion-label><ion-input id="choice-d" type="text" placeholder="Answer option"></ion-input></div></div>
+          <ion-label for="correct-answer">Correct answer</ion-label><ion-select id="correct-answer"><ion-select-option value="">Choose the correct choice</ion-select-option><ion-select-option value="0">A</ion-select-option><ion-select-option value="1">B</ion-select-option><ion-select-option value="2">C</ion-select-option><ion-select-option value="3">D</ion-select-option></ion-select><p id="form-message" class="message" aria-live="polite"></p><ion-button class="button button-blue" type="submit">＋ Add question</ion-button>
+        </form></ion-card-content></ion-card>
+          <ion-card class="panel bank-list-panel"><ion-card-header class="list-heading"><ion-card-title>Your questions</ion-card-title><span class="list-hint">View and manage</span></ion-card-header><ion-card-content><div id="question-list" class="question-list" aria-live="polite"></div></ion-card-content></ion-card>
+        </div>
+      </section>
 
-          <ion-card-header>
-            <ion-card-title>Profile settings</ion-card-title>
-          </ion-card-header>
+      <section class="section dashboard-section" id="power-up-shop"><div class="section-heading"><div><p class="eyebrow">YOUR PROGRESS</p><h2>Keep the streak going</h2></div></div>
+        <div class="dashboard-grid"><ion-card id="match-history" class="panel history-panel"><ion-card-header class="panel-heading"><span class="panel-icon history-icon">↗</span><div><p class="eyebrow">PAST GAMES</p><ion-card-title>Match history</ion-card-title></div></ion-card-header><ion-card-content><div id="history-list" class="history-list"></div><ion-button id="history-toggle" class="button button-blue history-toggle" hidden>Show More</ion-button></ion-card-content></ion-card>
+          <ion-card class="panel shop-panel"><ion-card-header class="panel-heading"><span class="panel-icon shop-icon">✦</span><div><p class="eyebrow">POWER UP</p><ion-card-title>Power-up shop</ion-card-title></div></ion-card-header><ion-card-content><p class="shop-intro">Spend points to prepare for your next match.</p><div class="shop-items">
+            <div class="shop-item"><span class="shop-emoji">🎯</span><span><strong>50/50 Tool</strong><small>Remove two wrong choices</small><small id="owned-fifty">Owned: 0</small></span><ion-button class="buy-button" data-power="fifty">1,200 pts</ion-button></div>
+            <div class="shop-item"><span class="shop-emoji">❄️</span><span><strong>Freeze Time</strong><small>Pause the clock for 10 sec</small><small id="owned-freeze">Owned: 0</small></span><ion-button class="buy-button" data-power="freeze">1,500 pts</ion-button></div>
+            <div class="shop-item"><span class="shop-emoji">⚡</span><span><strong>2x Points</strong><small>Double a question's points</small><small id="owned-double">Owned: 0</small></span><ion-button class="buy-button" data-power="double">2,000 pts</ion-button></div>
+          </div><p id="shop-message" class="shop-note" aria-live="polite"></p></ion-card-content></ion-card>
+        </div>
+      </section>
+      <footer>Made for curious minds <span>✦</span></footer>
+    </main>
 
-          <ion-card-content>
-            <form id="profile-form">
-              <ion-label>Name</ion-label>
-              <ion-input id="profile-name" required maxlength="40"></ion-input>
+    <ion-tab-bar class="bottom-tabs" aria-label="App tabs"><ion-tab-button class="tab-button active" data-tab="character-creator">♟<span>Character</span></ion-tab-button><ion-tab-button class="tab-button" data-tab="rooms">◫<span>Room</span></ion-tab-button><ion-tab-button class="tab-button" data-tab="question-bank">☷<span>Question</span></ion-tab-button><ion-tab-button class="tab-button" data-tab="power-up-shop">✦<span>Shop</span></ion-tab-button></ion-tab-bar>
 
-              <ion-label>Email</ion-label>
-              <ion-input id="profile-email" type="email" required></ion-input>
+    <main id="results-screen" class="results-screen" hidden><ion-card class="results-panel"><ion-card-content><ion-button id="review-answers" class="button button-blue review-button">Review All Questions</ion-button><p class="eyebrow">MATCH COMPLETE</p><h1>Leaderboard</h1><p id="result-summary" class="result-summary"></p><div id="leaderboard" class="leaderboard"></div><section id="review-panel" class="review-panel" hidden><h2>Question review</h2><div id="review-list"></div></section><div class="result-actions"><ion-button id="quit-results" class="button result-quit">Quit</ion-button><ion-button id="rematch" class="button button-blue">Rematch</ion-button></div></ion-card-content></ion-card></main>
 
-              <ion-label>Phone</ion-label>
-              <ion-input id="profile-phone" type="tel"></ion-input>
-
-              <ion-label for="profile-photo-file">Profile photo</ion-label>
-              <ion-button id="profile-photo-trigger" class="button result-quit" type="button">Choose photo</ion-button>
-              <ion-input id="profile-photo-file" type="file" accept="image/*" aria-label="Profile photo"></ion-input>
-
-              <ion-item class="dark-toggle">
-                <ion-toggle id="dark-mode-toggle">Dark Mode (pure black background)</ion-toggle>
-              </ion-item>
-
-              <p id="profile-message" class="form-note" aria-live="polite"></p>
-              <ion-button class="button button-blue" type="submit">Save Profile</ion-button>
-            </form>
-
-            <div class="profile-bottom-actions">
-              <ion-button id="logout-open" class="button logout-button">Log out</ion-button>
-              <ion-button id="profile-back-home" class="button result-quit">← Back to Home</ion-button>
-            </div>
-          </ion-card-content>
-        </ion-card>
-      </ion-modal>
-
-      <!-- Logout Confirmation Modal -->
-      <ion-modal id="logout-modal" class="dialog-backdrop">
-        <ion-card class="confirm-dialog panel">
-          <ion-card-header>
-            <ion-card-title>Log out?</ion-card-title>
-          </ion-card-header>
-          <ion-card-content>
-            <p>Are you sure you want to logout?</p>
-            <ion-button id="logout-cancel" class="button result-quit">Cancel</ion-button>
-            <ion-button id="logout-confirm" class="button logout-button">Logout</ion-button>
-          </ion-card-content>
-        </ion-card>
-      </ion-modal>
-
-      <!-- Main Home Dashboard -->
-      <main id="home" hidden>
-
-        <!-- Hero Section -->
-        <section class="hero" data-home-section>
-          <div class="hero-copy">
-            <p class="eyebrow">YOUR NEXT BIG BRAIN MOMENT</p>
-            <h1>Ready to play,<br><span>quiz champion?</span></h1>
-            <p>Pick up where you left off and put your subject knowledge to the test.</p>
-            <ion-button id="start-quiz" class="button button-light">
-              Start Quiz <span aria-hidden="true">→</span>
-            </ion-button>
-            <p id="start-message" class="message" aria-live="polite"></p>
-          </div>
-
-          <div class="hero-art" aria-hidden="true">
-            <div class="orbit orbit-one"></div>
-            <div class="orbit orbit-two"></div>
-            <div class="floating-card card-a">A</div>
-            <div class="floating-card card-b">?</div>
-            <div class="hero-bolt">✦</div>
-            <div class="hero-trophy">🏆</div>
-            <div class="hero-spark">✧</div>
-          </div>
-
-          <div class="hero-stat">
-            <span class="stat-icon">✦</span>
-            <span>YOUR TOTAL POINTS</span>
-            <strong id="total-points">0</strong>
-          </div>
-        </section>
-
-        <!-- 2D Character Creator Section -->
-        <section class="section character-section" id="character-creator">
-          <div class="section-heading">
-            <div>
-              <p class="eyebrow">MAKE YOUR PLAYER</p>
-              <h2>2D character creator</h2>
-              <p class="section-intro">Choose a gender, shirt, and pants before playing.</p>
-            </div>
-          </div>
-
-          <ion-card class="character-layout panel">
-            <div class="character-preview">
-              <div id="character-avatar" class="character-avatar" aria-label="Character preview"></div>
-              <p id="character-message" class="message" aria-live="polite">
-                Choose gender, shirt, and pants to unlock play.
-              </p>
-            </div>
-
-            <div class="character-options">
-              <ion-label for="character-gender">Gender</ion-label>
-              <ion-select id="character-gender">
-                <ion-select-option value="">Choose gender</ion-select-option>
-                <ion-select-option value="male">Handsome style</ion-select-option>
-                <ion-select-option value="female">Pretty style</ion-select-option>
-              </ion-select>
-
-              <ion-label for="character-skin">Skin tone</ion-label>
-              <ion-select id="character-skin">
-                <ion-select-option value="beige">Beige</ion-select-option>
-                <ion-select-option value="brown">Brown</ion-select-option>
-                <ion-select-option value="dark">Dark brown</ion-select-option>
-              </ion-select>
-
-              <ion-label for="character-top">Top (shirt) · required</ion-label>
-              <ion-select id="character-top">
-                <ion-select-option value="">Choose a shirt</ion-select-option>
-                <ion-select-option value="blue">Sky blue hoodie</ion-select-option>
-                <ion-select-option value="coral">Coral jacket</ion-select-option>
-                <ion-select-option value="mint">Mint shirt</ion-select-option>
-              </ion-select>
-
-              <ion-label for="character-bottom">Bottom (pants) · required</ion-label>
-              <ion-select id="character-bottom">
-                <ion-select-option value="">Choose pants</ion-select-option>
-                <ion-select-option value="navy">Navy pants</ion-select-option>
-                <ion-select-option value="purple">Purple pants</ion-select-option>
-                <ion-select-option value="teal">Teal pants</ion-select-option>
-              </ion-select>
-
-              <div class="character-checks">
-                <ion-checkbox id="character-hat">Hat</ion-checkbox>
-                <ion-checkbox id="character-glasses">Glasses</ion-checkbox>
-                <ion-checkbox id="character-shoes">Shoes</ion-checkbox>
-              </div>
-            </div>
-          </ion-card>
-        </section>
-
-        <!-- Multiplayer Room Section -->
-        <section class="section room-section" id="rooms">
-          <div class="section-heading">
-            <div>
-              <p class="eyebrow">PLAY TOGETHER</p>
-              <h2>Room code multiplayer</h2>
-              <p class="section-intro">
-                Create a room or join one using its four digit code. Rooms sync between tabs in this browser.
-              </p>
-            </div>
-          </div>
-
-          <div class="room-layout">
-            <!-- Create / Update Room -->
-            <ion-card class="panel room-form">
-              <ion-card-header>
-                <ion-card-title>Create or update a room</ion-card-title>
-              </ion-card-header>
-              <ion-card-content>
-                <form id="room-form" novalidate>
-                  <ion-label for="player-name">Your name</ion-label>
-                  <ion-input id="player-name" maxlength="24" placeholder="Enter your name"></ion-input>
-
-                  <ion-label for="room-name">Room name</ion-label>
-                  <ion-input id="room-name" maxlength="32" placeholder="Friday Quiz"></ion-input>
-
-                  <ion-label for="room-code">4 digit room code</ion-label>
-                  <ion-input id="room-code" inputmode="numeric" maxlength="4" placeholder="1234"></ion-input>
-
-                  <p id="room-message" class="message" aria-live="polite"></p>
-                  <ion-button id="save-room" class="button button-blue" type="submit">Create room</ion-button>
-                  <ion-button id="delete-room" class="button result-quit" type="button" hidden>Delete room</ion-button>
-                </form>
-              </ion-card-content>
-            </ion-card>
-
-            <!-- Join Room -->
-            <ion-card class="panel join-form">
-              <ion-card-header>
-                <ion-card-title>Join a room</ion-card-title>
-              </ion-card-header>
-              <ion-card-content>
-                <form id="join-room-form" novalidate>
-                  <ion-label for="join-name">Your name</ion-label>
-                  <ion-input id="join-name" maxlength="24" placeholder="Enter your name"></ion-input>
-
-                  <ion-label for="join-code">Room code</ion-label>
-                  <ion-input id="join-code" inputmode="numeric" maxlength="4" placeholder="1234"></ion-input>
-
-                  <p id="join-message" class="message" aria-live="polite"></p>
-                  <ion-button class="button button-blue" type="submit">Join room</ion-button>
-                  <div id="room-status" class="room-status"></div>
-                </form>
-              </ion-card-content>
-            </ion-card>
-          </div>
-        </section>
-
-        <!-- Question Bank Section -->
-        <section class="section question-section" id="question-bank">
-          <div class="section-heading">
-            <div>
-              <p class="eyebrow">MAKE IT YOURS</p>
-              <h2>Question bank</h2>
-              <p class="section-intro">Add your own questions, or practice with the starter set.</p>
-            </div>
-            <span id="question-count" class="count-pill">0 questions</span>
-          </div>
-
-          <div class="bank-layout">
-            <!-- Add Question Form -->
-            <ion-card class="panel question-form">
-              <ion-card-header>
-                <ion-card-title>Add a question</ion-card-title>
-              </ion-card-header>
-              <ion-card-content>
-                <form id="question-form" novalidate>
-                  <ion-label for="question-text">Question</ion-label>
-                  <ion-textarea id="question-text" rows="3" placeholder="Type your question here..."></ion-textarea>
-
-                  <div class="choice-grid">
-                    <div>
-                      <ion-label for="choice-a">Choice A</ion-label>
-                      <ion-input id="choice-a" type="text" placeholder="Answer option"></ion-input>
-                    </div>
-                    <div>
-                      <ion-label for="choice-b">Choice B</ion-label>
-                      <ion-input id="choice-b" type="text" placeholder="Answer option"></ion-input>
-                    </div>
-                    <div>
-                      <ion-label for="choice-c">Choice C</ion-label>
-                      <ion-input id="choice-c" type="text" placeholder="Answer option"></ion-input>
-                    </div>
-                    <div>
-                      <ion-label for="choice-d">Choice D</ion-label>
-                      <ion-input id="choice-d" type="text" placeholder="Answer option"></ion-input>
-                    </div>
-                  </div>
-
-                  <ion-label for="correct-answer">Correct answer</ion-label>
-                  <ion-select id="correct-answer">
-                    <ion-select-option value="">Choose the correct choice</ion-select-option>
-                    <ion-select-option value="0">A</ion-select-option>
-                    <ion-select-option value="1">B</ion-select-option>
-                    <ion-select-option value="2">C</ion-select-option>
-                    <ion-select-option value="3">D</ion-select-option>
-                  </ion-select>
-
-                  <p id="form-message" class="message" aria-live="polite"></p>
-                  <ion-button class="button button-blue" type="submit">＋ Add question</ion-button>
-                </form>
-              </ion-card-content>
-            </ion-card>
-
-            <!-- Question List -->
-            <ion-card class="panel bank-list-panel">
-              <ion-card-header class="list-heading">
-                <ion-card-title>Your questions</ion-card-title>
-                <span class="list-hint">View and manage</span>
-              </ion-card-header>
-              <ion-card-content>
-                <div id="question-list" class="question-list" aria-live="polite"></div>
-              </ion-card-content>
-            </ion-card>
-          </div>
-        </section>
-
-        <!-- Dashboard: Match History & Power-Up Shop -->
-        <section class="section dashboard-section" id="power-up-shop">
-          <div class="section-heading">
-            <div>
-              <p class="eyebrow">YOUR PROGRESS</p>
-              <h2>Keep the streak going</h2>
-            </div>
-          </div>
-
-          <div class="dashboard-grid">
-            <!-- Match History -->
-            <ion-card id="match-history" class="panel history-panel">
-              <ion-card-header class="panel-heading">
-                <span class="panel-icon history-icon">↗</span>
-                <div>
-                  <p class="eyebrow">PAST GAMES</p>
-                  <ion-card-title>Match history</ion-card-title>
-                </div>
-              </ion-card-header>
-              <ion-card-content>
-                <div id="history-list" class="history-list"></div>
-                <ion-button id="history-toggle" class="button button-blue history-toggle" hidden>
-                  Show More
-                </ion-button>
-              </ion-card-content>
-            </ion-card>
-
-            <!-- Power-Up Shop -->
-            <ion-card class="panel shop-panel">
-              <ion-card-header class="panel-heading">
-                <span class="panel-icon shop-icon">✦</span>
-                <div>
-                  <p class="eyebrow">POWER UP</p>
-                  <ion-card-title>Power-up shop</ion-card-title>
-                </div>
-              </ion-card-header>
-              <ion-card-content>
-                <p class="shop-intro">Spend points to prepare for your next match.</p>
-                <div class="shop-items">
-                  <div class="shop-item">
-                    <span class="shop-emoji">🎯</span>
-                    <span>
-                      <strong>50/50 Tool</strong>
-                      <small>Remove two wrong choices</small>
-                      <small id="owned-fifty">Owned: 0</small>
-                    </span>
-                    <ion-button class="buy-button" data-power="fifty">1,200 pts</ion-button>
-                  </div>
-
-                  <div class="shop-item">
-                    <span class="shop-emoji">❄️</span>
-                    <span>
-                      <strong>Freeze Time</strong>
-                      <small>Pause the clock for 10 sec</small>
-                      <small id="owned-freeze">Owned: 0</small>
-                    </span>
-                    <ion-button class="buy-button" data-power="freeze">1,500 pts</ion-button>
-                  </div>
-
-                  <div class="shop-item">
-                    <span class="shop-emoji">⚡</span>
-                    <span>
-                      <strong>2x Points</strong>
-                      <small>Double a question's points</small>
-                      <small id="owned-double">Owned: 0</small>
-                    </span>
-                    <ion-button class="buy-button" data-power="double">2,000 pts</ion-button>
-                  </div>
-                </div>
-                <p id="shop-message" class="shop-note" aria-live="polite"></p>
-              </ion-card-content>
-            </ion-card>
-          </div>
-        </section>
-
-        <footer>Made for curious minds <span>✦</span></footer>
-      </main>
-
-      <!-- Bottom App Tab Bar -->
-      <ion-tab-bar class="bottom-tabs" aria-label="App tabs">
-        <ion-tab-button class="tab-button active" data-tab="character-creator">
-          ♟<span>Character</span>
-        </ion-tab-button>
-        <ion-tab-button class="tab-button" data-tab="rooms">
-          ◫<span>Room</span>
-        </ion-tab-button>
-        <ion-tab-button class="tab-button" data-tab="question-bank">
-          ☷<span>Question</span>
-        </ion-tab-button>
-        <ion-tab-button class="tab-button" data-tab="power-up-shop">
-          ✦<span>Shop</span>
-        </ion-tab-button>
-      </ion-tab-bar>
-
-      <!-- Results & Leaderboard Screen -->
-      <main id="results-screen" class="results-screen" hidden>
-        <ion-card class="results-panel">
-          <ion-card-content>
-            <ion-button id="review-answers" class="button button-blue review-button">
-              Review All Questions
-            </ion-button>
-            <p class="eyebrow">MATCH COMPLETE</p>
-            <h1>Leaderboard</h1>
-            <p id="result-summary" class="result-summary"></p>
-            <div id="leaderboard" class="leaderboard"></div>
-
-            <section id="review-panel" class="review-panel" hidden>
-              <h2>Question review</h2>
-              <div id="review-list"></div>
-            </section>
-
-            <div class="result-actions">
-              <ion-button id="quit-results" class="button result-quit">Quit</ion-button>
-              <ion-button id="rematch" class="button button-blue">Rematch</ion-button>
-            </div>
-          </ion-card-content>
-        </ion-card>
-      </main>
-
-      <!-- Quiz Gameplay Screen -->
-      <main id="quiz-screen" class="quiz-screen" hidden>
-        <ion-card class="quiz-panel" aria-live="polite">
-          <ion-card-content>
-            <div class="quiz-topline">
-              <ion-button id="quit-quiz" class="quiz-quit">← Home</ion-button>
-              <span id="quiz-avatar" class="mini-avatar"></span>
-              <span id="question-progress">Question of </span>
-              <span class="timer-pill">
-                <span aria-hidden="true">⏱</span>
-                <strong id="quiz-timer">30s</strong>
-              </span>
-            </div>
-
-            <div class="progress-track">
-              <div id="quiz-progress" class="progress-fill"></div>
-            </div>
-
-            <p class="eyebrow">SUBJECT QUIZ</p>
-            <h1 id="quiz-question">Question text</h1>
-            <div id="answer-grid" class="answer-grid"></div>
-
-            <div id="quiz-power-ups" class="quiz-power-ups" aria-label="Power-ups">
-              <ion-button data-use-power="fifty">🎯 50/50</ion-button>
-              <ion-button data-use-power="freeze">❄️ Freeze</ion-button>
-              <ion-button data-use-power="double">⚡ 2x Points</ion-button>
-            </div>
-
-            <div class="quiz-scoreline">
-              <span>Question points<strong id="question-points">0</strong></span>
-              <span>Streak <strong id="quiz-streak">0</strong></span>
-              <span>Total <strong id="session-points">0</strong></span>
-            </div>
-
-            <p id="quiz-message" class="quiz-message" aria-live="polite"></p>
-          </ion-card-content>
-        </ion-card>
-      </main>
-
-    </ion-content>
-  </ion-app>
-
-  <script type="module" src="node_modules/@ionic/core/dist/ionic/ionic.esm.js"></script>
-  <script src="script.js"></script>
+    <main id="quiz-screen" class="quiz-screen" hidden><ion-card class="quiz-panel" aria-live="polite"><ion-card-content>
+      <div class="quiz-topline"><ion-button id="quit-quiz" class="quiz-quit">← Home</ion-button><span id="quiz-avatar" class="mini-avatar"></span><span id="question-progress">Question of </span><span class="timer-pill"><span aria-hidden="true">⏱</span> <strong id="quiz-timer">30s</strong></span></div>
+      <div class="progress-track"><div id="quiz-progress" class="progress-fill"></div></div><p class="eyebrow">SUBJECT QUIZ</p><h1 id="quiz-question">Question text</h1><div id="answer-grid" class="answer-grid"></div>
+      <div id="quiz-power-ups" class="quiz-power-ups" aria-label="Power-ups"><ion-button data-use-power="fifty">🎯 50/50</ion-button><ion-button data-use-power="freeze">❄️ Freeze</ion-button><ion-button data-use-power="double">⚡ 2x Points</ion-button></div>
+      <div class="quiz-scoreline"><span>Question points<strong id="question-points">0</strong></span><span>Streak <strong id="quiz-streak">0</strong></span><span>Total <strong id="session-points">0</strong></span></div><p id="quiz-message" class="quiz-message" aria-live="polite"></p>
+    </ion-card-content></ion-card></main>
+  </ion-content>
+</ion-app>
+<script type="module" src="node_modules/@ionic/core/dist/ionic/ionic.esm.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
