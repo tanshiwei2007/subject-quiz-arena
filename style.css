@@ -373,6 +373,10 @@ h2 {
 .lesson-quiz input { min-width: 0; flex: 1; border: 1px solid #dfe7f3; border-radius: 8px; padding: 10px; }
 .lesson-feedback { min-height: 18px; font-weight: 700; }
 .lesson-question-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 18px 0 26px; }
+.lesson-add-form { padding: 20px; margin-top: 18px; }
+.lesson-add-form h3 { margin-top: 0; color: #183266; }
+.lesson-add-form label { display: block; margin: 12px 0 6px; color: #415578; font-size: 12px; font-weight: 700; }
+.lesson-add-form input, .lesson-add-form select { width: 100%; padding: 10px; border: 1px solid #dfe7f3; border-radius: 8px; background: #fbfcff; }
 .lesson-question-card { padding: 18px; }
 .lesson-question-card h3 { margin: 12px 0; color: #183266; }
 .lesson-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }

@@ -15,6 +15,7 @@ All core features, edge cases, `localStorage` persistence, and responsive layout
 | 9 | Account Auth, Profile & Dark Mode | Register a new account, log in, update profile photo/details, toggle Dark Mode (`#000000`), and test Logout modal. | Registration/login validate properly; profile photo previews and saves; Dark Mode turns background pure black; custom logout confirmation works. | Pass — verified in browser. |
 | 10 | 2D Character Creator & Room Multiplayer | Customize character (gender, skin, top, bottom, hat, glasses, shoes), create a 4-digit room, and join from another tab. | Play is locked until gender/top/bottom are chosen; room code syncs players and displays real room scores on leaderboard. | Pass — verified across two browser tabs. |
 | 11 | Lesson practice bank | Open Lessons, answer a practice question, add one question to Question Bank, delete a lesson question, then refresh. | 20 starter items are shown (10 Easy, 10 Hard), answer feedback works, added questions appear in Question Bank, and lesson deletes persist. | Static checks passed; browser interactions not run in this session. |
+| 12 | Create lesson question | Add a lesson question with four answers and a correct choice; submit with a missing field; refresh the page. | Valid entry appears in Lessons and persists; incomplete entry shows an inline message and is not saved. | Not run in this session. |
 
 ## Additional submission checks
 

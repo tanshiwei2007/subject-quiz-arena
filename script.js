@@ -400,6 +400,25 @@ function saveLessonEdit(event) {
   renderLessonQuestions();
 }
 
+// Adds a new lesson question after checking each required answer.
+function addLessonQuestion(event) {
+  event.preventDefault();
+  const form = event.target;
+  const values = new FormData(form);
+  const question = String(values.get("question")).trim();
+  const choices = [0, 1, 2, 3].map((index) => String(values.get(`choice${index}`)).trim());
+  const message = document.querySelector("#lesson-add-message");
+  if (!question || choices.some((choice) => !choice) || values.get("answer") === "") {
+    message.textContent = "Fill in the question, all four answers, and the correct answer.";
+    return;
+  }
+  lessonQuestions.push({ id: `lesson-${Date.now()}`, question, choices, answer: Number(values.get("answer")), difficulty: "Lesson" });
+  saveLessonQuestions();
+  renderLessonQuestions();
+  form.reset();
+  message.textContent = "Your lesson question has been added.";
+}
+
 // Shows the current question bank.
 function renderQuestions() {
   const list = document.querySelector("#question-list");
@@ -488,6 +507,7 @@ function initializeHome() {
   renderLessonQuestions();
   document.querySelector("#lesson-questions").addEventListener("click", handleLessonQuestionClick);
   document.querySelector("#lesson-questions").addEventListener("submit", saveLessonEdit);
+  document.querySelector("#lesson-add-form").addEventListener("submit", addLessonQuestion);
   document.querySelector("#start-lesson-quiz").addEventListener("click", startLessonQuiz);
   renderHistory();
   document.querySelector("#question-form").addEventListener("submit", addQuestion);

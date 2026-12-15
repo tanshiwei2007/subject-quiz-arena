@@ -304,3 +304,14 @@ Added an Add to Question Bank action to each lesson and a Start Lesson Quiz butt
 - Result: Partly worked; code changes and diff whitespace check completed, but browser interaction and refresh were not checked.
 - What I checked or changed myself: STUDENT TO FILL IN
 - Commit: STUDENT TO FILL IN
+
+## Entry 23 - 2026-12-15 13:00
+- Tool and model: Codex, GPT-6
+- Goal: Add a form for creating questions in Lessons.
+- Prompt (exact): "l want to create question for Lessons" (clarified: "no need to easy and hard just create a new question in Lessons")
+- What the agent did: Added a Lessons form with question, four choices, and correct answer fields.
+New questions are saved in localStorage and shown in the lesson list; incomplete submissions get an inline message.
+- Files changed: index.html, style.css, script.js, docs/SPEC.md, docs/TESTS.md, docs/PROMPT_LOG.md
+- Result: Partly worked; diff whitespace check passed, but browser interaction and refresh checks were not run.
+- What I checked or changed myself: STUDENT TO FILL IN
+- Commit: STUDENT TO FILL IN

@@ -319,6 +319,19 @@
         <h2>Lessons</h2>
         <p class="section-intro">Practice 20 easy and hard Math and Geography questions.</p>
       </div><div><button id="start-lesson-quiz" class="button button-blue" type="button">Start Lesson Quiz →</button><p id="lesson-start-message" class="message" aria-live="polite"></p></div></div>
+      <form id="lesson-add-form" class="panel lesson-add-form" novalidate>
+        <h3>Add a lesson question</h3>
+        <label>Question<input name="question" required></label>
+        <div class="choice-grid">
+          <label>Choice A<input name="choice0" required></label>
+          <label>Choice B<input name="choice1" required></label>
+          <label>Choice C<input name="choice2" required></label>
+          <label>Choice D<input name="choice3" required></label>
+        </div>
+        <label>Correct answer<select name="answer" required><option value="">Choose the correct choice</option><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select></label>
+        <p id="lesson-add-message" class="message" aria-live="polite"></p>
+        <button class="button button-blue" type="submit">＋ Add lesson question</button>
+      </form>
       <div id="lesson-questions" class="lesson-question-list"></div>
     </section>
 

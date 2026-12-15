@@ -29,5 +29,6 @@ An assignment project for practicing subject questions in a Quizizz-inspired qui
 8. Lesson Practice Question Bank
    - Check: Lessons opens from the Home Hero button and contains 20 easy and hard multiple-choice questions with instant feedback.
    - Check: Lesson questions can be edited or deleted, and edits persist in localStorage.
+   - Check: Players can add lesson questions with four choices and a correct answer; new questions persist in localStorage.
 ## Not in this version
 - Online multiplayer, backend accounts, or server-based storage.
