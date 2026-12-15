@@ -315,3 +315,14 @@ New questions are saved in localStorage and shown in the lesson list; incomplete
 - Result: Partly worked; diff whitespace check passed, but browser interaction and refresh checks were not run.
 - What I checked or changed myself: STUDENT TO FILL IN
 - Commit: STUDENT TO FILL IN
+
+## Entry 24 - 2026-12-15 13:15
+- Tool and model: Codex, GPT-6
+- Goal: Add a Tutorial link before answering questions.
+- Prompt (exact): "in my all question l want to put tutorial in  before 还没开始回答可以先去看tutorial才来看question."
+- What the agent did: Added a Chinese note and Tutorial button to the Question Bank.
+Connected the button to the existing Lessons tutorial page.
+- Files changed: index.html, script.js, docs/PROMPT_LOG.md
+- Result: Worked; static checks passed, browser interaction was not run.
+- What I checked or changed myself: STUDENT TO FILL IN
+- Commit: STUDENT TO FILL IN

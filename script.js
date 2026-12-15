@@ -514,6 +514,7 @@ function initializeHome() {
   document.querySelector("#question-list").addEventListener("click", deleteQuestion);
   document.querySelector("#start-quiz").addEventListener("click", startQuiz);
   document.querySelector("#start-lessons").addEventListener("click", openLessons);
+  document.querySelector("#question-tutorial").addEventListener("click", openLessons);
   document.querySelector("#lessons-home").addEventListener("click", closeLessons);
   ["#character-gender", "#character-skin", "#character-top", "#character-bottom", "#character-hat", "#character-glasses", "#character-shoes"].forEach((selector) => document.querySelector(selector).addEventListener("change", saveCharacter));
   document.querySelector("#history-list").addEventListener("click", deleteMatch);
