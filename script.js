@@ -94,6 +94,21 @@ function selectHomeTab(tabName) {
   document.querySelector("#home").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
+// Opens the Lessons view from the Hero button.
+function openLessons() {
+  document.querySelector("[data-home-section]").hidden = true;
+  document.querySelectorAll("#home > .section").forEach((section) => { section.hidden = true; });
+  document.querySelector("#lessons").hidden = false;
+  document.querySelector(".bottom-tabs").hidden = true;
+  document.querySelector("#home").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+// Returns from Lessons to the regular Home view.
+function closeLessons() {
+  selectHomeTab("character-creator");
+  document.querySelector(".bottom-tabs").hidden = false;
+}
+
 // Opens registration again from the signed-in app.
 function returnToRegister() {
   clearInterval(timerHandle);
@@ -345,23 +360,39 @@ if (!localStorage.getItem("quizLessonQuestions")) localStorage.setItem("quizLess
 // Saves the lesson question list in this browser.
 function saveLessonQuestions() { localStorage.setItem("quizLessonQuestions", JSON.stringify(lessonQuestions)); }
 
-// Shows lesson questions with practice, add, and delete controls.
+// Shows lesson questions with practice, edit, and delete controls.
 function renderLessonQuestions() {
   const list = document.querySelector("#lesson-questions");
   if (!list) return;
-  list.innerHTML = lessonQuestions.map((item) => `<article class="panel lesson-question-card"><span class="count-pill">${item.difficulty}</span><h3>${escapeText(item.question)}</h3><div class="lesson-choice-grid">${item.choices.map((choice, index) => `<button class="lesson-choice answer-color-${index}" type="button" data-lesson-answer="${item.id}" data-choice="${index}">${String.fromCharCode(65 + index)} · ${escapeText(choice)}</button>`).join("")}</div><p class="lesson-feedback" data-feedback="${item.id}" aria-live="polite"></p><button class="button button-blue" type="button" data-add-lesson="${item.id}">Add to Question Bank</button> <button class="delete-button" type="button" data-delete-lesson="${item.id}">Delete lesson question</button></article>`).join("");
+  list.innerHTML = lessonQuestions.map((item) => `<article class="panel lesson-question-card"><span class="count-pill">${item.difficulty}</span><h3>${escapeText(item.question)}</h3><div class="lesson-choice-grid">${item.choices.map((choice, index) => `<button class="lesson-choice answer-color-${index}" type="button" data-lesson-answer="${item.id}" data-choice="${index}">${String.fromCharCode(65 + index)} · ${escapeText(choice)}</button>`).join("")}</div><p class="lesson-feedback" data-feedback="${item.id}" aria-live="polite"></p><div class="lesson-actions"><button class="button button-blue" type="button" data-edit-lesson="${item.id}">Edit</button><button class="delete-button" type="button" data-delete-lesson="${item.id}">Delete lesson question</button></div><form class="lesson-edit-form" data-edit-form="${item.id}" hidden><label>Question text<input name="question" value="${escapeText(item.question)}" required></label>${item.choices.map((choice, index) => `<label>Answer ${String.fromCharCode(65 + index)}<input name="choice${index}" value="${escapeText(choice)}" required></label>`).join("")}<label>Correct answer<select name="answer">${item.choices.map((choice, index) => `<option value="${index}" ${item.answer === index ? "selected" : ""}>${String.fromCharCode(65 + index)}</option>`).join("")}</select></label><p class="lesson-edit-message" aria-live="polite"></p><button class="button button-blue" type="submit">Save changes</button></form></article>`).join("");
 }
 
 // Handles practice answers and lesson question management clicks.
 function handleLessonQuestionClick(event) {
-  const item = lessonQuestions.find((question) => question.id === (event.target.dataset.lessonAnswer || event.target.dataset.addLesson || event.target.dataset.deleteLesson));
+  const item = lessonQuestions.find((question) => question.id === (event.target.dataset.lessonAnswer || event.target.dataset.editLesson || event.target.dataset.deleteLesson));
   if (!item) return;
   if (event.target.dataset.lessonAnswer) {
     const feedback = document.querySelector(`[data-feedback="${item.id}"]`);
     feedback.textContent = Number(event.target.dataset.choice) === item.answer ? "Correct! Great work." : `Try again. The correct answer is ${item.choices[item.answer]}.`;
   }
-  if (event.target.dataset.addLesson) { questions.push({ question: item.question, choices: [...item.choices], answer: item.answer }); saveQuestions(); renderQuestions(); event.target.textContent = "Added to Question Bank"; }
+  if (event.target.dataset.editLesson) document.querySelector(`[data-edit-form="${item.id}"]`).hidden = false;
   if (event.target.dataset.deleteLesson) { lessonQuestions = lessonQuestions.filter((question) => question.id !== item.id); saveLessonQuestions(); renderLessonQuestions(); }
+}
+
+// Saves a lesson edit after checking all required fields.
+function saveLessonEdit(event) {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const item = lessonQuestions.find((question) => question.id === form.dataset.editForm);
+  const values = new FormData(form);
+  const question = String(values.get("question")).trim();
+  const choices = [0, 1, 2, 3].map((index) => String(values.get(`choice${index}`)).trim());
+  if (!question || choices.some((choice) => !choice)) { form.querySelector(".lesson-edit-message").textContent = "Fill in the question and all four answers."; return; }
+  item.question = question;
+  item.choices = choices;
+  item.answer = Number(values.get("answer"));
+  saveLessonQuestions();
+  renderLessonQuestions();
 }
 
 // Shows the current question bank.
@@ -451,11 +482,13 @@ function initializeHome() {
   renderQuestions();
   renderLessonQuestions();
   document.querySelector("#lesson-questions").addEventListener("click", handleLessonQuestionClick);
+  document.querySelector("#lesson-questions").addEventListener("submit", saveLessonEdit);
   renderHistory();
   document.querySelector("#question-form").addEventListener("submit", addQuestion);
   document.querySelector("#question-list").addEventListener("click", deleteQuestion);
-  document.querySelectorAll(".lesson-quiz").forEach((form) => form.addEventListener("submit", checkLessonAnswer));
   document.querySelector("#start-quiz").addEventListener("click", startQuiz);
+  document.querySelector("#start-lessons").addEventListener("click", openLessons);
+  document.querySelector("#lessons-home").addEventListener("click", closeLessons);
   ["#character-gender", "#character-skin", "#character-top", "#character-bottom", "#character-hat", "#character-glasses", "#character-shoes"].forEach((selector) => document.querySelector(selector).addEventListener("change", saveCharacter));
   document.querySelector("#history-list").addEventListener("click", deleteMatch);
   document.querySelector("#history-toggle").addEventListener("click", toggleHistory);

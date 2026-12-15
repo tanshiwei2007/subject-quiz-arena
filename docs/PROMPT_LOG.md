@@ -17,6 +17,17 @@ Added controls to copy a lesson question into Question Bank and delete lesson qu
 - What I checked or changed myself: STUDENT TO FILL IN
 - Commit: STUDENT TO FILL IN
 
+## Entry 22 - 2026-12-15 13:00
+- Tool and model: Codex, GPT-6
+- Goal: Update the Lessons view and provide inline editing for its questions.
+- Prompt (exact): (see conversation)
+- What the agent did: Removed the old text-input lesson cards and added a Start Lessons button with a Home return.
+Changed lesson management to inline edit/save for question text, four choices, and correct answer, persisted in localStorage.
+- Files changed: index.html, style.css, script.js, docs/SPEC.md, docs/PROMPT_LOG.md
+- Result: Partly worked; JavaScript syntax and diff checks passed; browser interaction and refresh were not exercised.
+- What I checked or changed myself: STUDENT TO FILL IN
+- Commit: STUDENT TO FILL IN
+
 ## Entry 01 - 2026-12-10 14:31
 - Tool and model: Codex, GPT-6
 - Goal: Write the concise Subject Quiz App specification and record the request.

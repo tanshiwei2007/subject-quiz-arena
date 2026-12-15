@@ -133,6 +133,7 @@
           <button id="start-quiz" class="button button-light" type="button">Start Quiz 
             <span aria-hidden="true">→</span>
           </button>
+          <button id="start-lessons" class="button button-light" type="button">Start Lessons →</button>
           <p id="start-message" class="message" aria-live="polite"></p>
         </div>
 
@@ -312,41 +313,13 @@
     </section>
 
     <section class="section lessons-section" id="lessons">
+      <button id="lessons-home" class="button button-blue" type="button">← Home</button>
       <div class="section-heading"><div>
         <p class="eyebrow">LEARN SOMETHING NEW</p>
-        <h2>Mini lessons</h2>
-        <p class="section-intro">Practice 20 easy and hard questions. Add useful questions to your Question Bank or remove lesson questions.</p>
+        <h2>Lessons</h2>
+        <p class="section-intro">Practice 20 easy and hard Math and Geography questions.</p>
       </div></div>
       <div id="lesson-questions" class="lesson-question-list"></div>
-      <div class="lesson-grid">
-        <article class="panel lesson-card">
-          <p class="eyebrow">MATHEMATICS · 4 OPERATIONS</p>
-          <h3>Make sense of + − × ÷</h3>
-          <p><strong>Add (+):</strong> combine amounts. Example: 7 + 5 = 12.</p>
-          <p><strong>Subtract (−):</strong> find what remains. Example: 12 − 5 = 7.</p>
-          <p><strong>Multiply (×):</strong> add equal groups. Example: 4 × 3 = 12.</p>
-          <p><strong>Divide (÷):</strong> share equally. Example: 12 ÷ 3 = 4.</p>
-          <p class="lesson-tip">Order tip: work out brackets first, then multiplication/division, then addition/subtraction.</p>
-          <form class="lesson-quiz" data-answer="12">
-            <label for="math-practice">Practice: What is 3 × 4?</label>
-            <div><input id="math-practice" inputmode="numeric" placeholder="Your answer"><button class="button button-blue" type="submit">Check</button></div>
-            <p class="lesson-feedback" aria-live="polite"></p>
-          </form>
-        </article>
-        <article class="panel lesson-card">
-          <p class="eyebrow">GEOGRAPHY · GUESS THE COUNTRY</p>
-          <h3>Read the clues</h3>
-          <p>1. This island country is in Southeast Asia.</p>
-          <p>2. It is made up of more than 7,000 islands.</p>
-          <p>3. Its capital city is Manila.</p>
-          <p class="lesson-tip">Think about the region, island groups, and capital city to narrow down your answer.</p>
-          <form class="lesson-quiz" data-answer="philippines">
-            <label for="country-practice">Practice: Which country is it?</label>
-            <div><input id="country-practice" placeholder="Type a country"><button class="button button-blue" type="submit">Check</button></div>
-            <p class="lesson-feedback" aria-live="polite"></p>
-          </form>
-        </article>
-      </div>
     </section>
 
 
