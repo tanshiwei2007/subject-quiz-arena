@@ -22,6 +22,7 @@
       <a href="#character-creator" data-tab="character-creator" class="active" aria-current="page">Character</a>
       <a href="#rooms" data-tab="rooms">Room</a>
       <a href="#question-bank" data-tab="question-bank">Question</a>
+      <a href="#lessons" data-tab="lessons">Lessons</a>
       <a href="#power-up-shop" data-tab="power-up-shop">Shop</a>
     </nav>
 
@@ -310,6 +311,43 @@
     </div>
     </section>
 
+    <section class="section lessons-section" id="lessons">
+      <div class="section-heading"><div>
+        <p class="eyebrow">LEARN SOMETHING NEW</p>
+        <h2>Mini lessons</h2>
+        <p class="section-intro">Read a quick guide, then try a practice question.</p>
+      </div></div>
+      <div class="lesson-grid">
+        <article class="panel lesson-card">
+          <p class="eyebrow">MATHEMATICS · 4 OPERATIONS</p>
+          <h3>Make sense of + − × ÷</h3>
+          <p><strong>Add (+):</strong> combine amounts. Example: 7 + 5 = 12.</p>
+          <p><strong>Subtract (−):</strong> find what remains. Example: 12 − 5 = 7.</p>
+          <p><strong>Multiply (×):</strong> add equal groups. Example: 4 × 3 = 12.</p>
+          <p><strong>Divide (÷):</strong> share equally. Example: 12 ÷ 3 = 4.</p>
+          <p class="lesson-tip">Order tip: work out brackets first, then multiplication/division, then addition/subtraction.</p>
+          <form class="lesson-quiz" data-answer="12">
+            <label for="math-practice">Practice: What is 3 × 4?</label>
+            <div><input id="math-practice" inputmode="numeric" placeholder="Your answer"><button class="button button-blue" type="submit">Check</button></div>
+            <p class="lesson-feedback" aria-live="polite"></p>
+          </form>
+        </article>
+        <article class="panel lesson-card">
+          <p class="eyebrow">GEOGRAPHY · GUESS THE COUNTRY</p>
+          <h3>Read the clues</h3>
+          <p>1. This island country is in Southeast Asia.</p>
+          <p>2. It is made up of more than 7,000 islands.</p>
+          <p>3. Its capital city is Manila.</p>
+          <p class="lesson-tip">Think about the region, island groups, and capital city to narrow down your answer.</p>
+          <form class="lesson-quiz" data-answer="philippines">
+            <label for="country-practice">Practice: Which country is it?</label>
+            <div><input id="country-practice" placeholder="Type a country"><button class="button button-blue" type="submit">Check</button></div>
+            <p class="lesson-feedback" aria-live="polite"></p>
+          </form>
+        </article>
+      </div>
+    </section>
+
 
     <section class="section dashboard-section" id="power-up-shop">
       <div class="section-heading"><div>
@@ -390,6 +428,7 @@
     <button class="tab-button active" data-tab="character-creator" type="button">♟<span>Character</span></button>
     <button class="tab-button" data-tab="rooms" type="button">◫<span>Room</span></button>
     <button class="tab-button" data-tab="question-bank" type="button">☷<span>Question</span></button>
+    <button class="tab-button" data-tab="lessons" type="button">📘<span>Lessons</span></button>
     <button class="tab-button" data-tab="power-up-shop" type="button">✦<span>Shop</span></button>
   </ion-tab-bar>
 

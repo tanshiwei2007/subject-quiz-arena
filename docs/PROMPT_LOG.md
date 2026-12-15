@@ -260,3 +260,14 @@ Updated tab navigation to show the selected section while keeping the home page 
 - Result: Worked; JavaScript syntax and diff whitespace checks passed. Browser navigation and refresh were not exercised.
 - What I checked or changed myself: STUDENT TO FILL IN
 - Commit: STUDENT TO FILL IN
+
+## Entry 21 - 2026-12-15 00:10
+- Tool and model: Codex, GPT-6
+- Goal: Keep Home and Start Quiz visible above the tabs and provide a blue Shop cart shortcut.
+- Prompt (exact): "ok the tabs is good but where is my home page? then where is my blue cart l cannot see the start quiz? is was supposed to show upstairs."
+- What the agent did: Kept the Start Quiz and points hero visible above the selected tab section and made tab navigation return the viewport to the top.
+Added a blue cart Shop shortcut and made the app brand return to Home.
+- Files changed: index.html, script.js, style.css, docs/PROMPT_LOG.md
+- Result: Partly worked; JavaScript syntax and diff checks passed, but browser interaction and refresh checks were blocked when the browser session failed to open.
+- What I checked or changed myself: STUDENT TO FILL IN
+- Commit: STUDENT TO FILL IN

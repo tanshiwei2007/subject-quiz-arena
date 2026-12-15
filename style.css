@@ -357,6 +357,22 @@ h2 {
   margin-bottom: 58px;
 }
 
+.lesson-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.lesson-card { padding: 22px; }
+.lesson-card h3 { color: #183266; margin: 5px 0 16px; }
+.lesson-card p { color: #526481; font-size: 13px; line-height: 1.55; }
+.lesson-tip { padding: 11px; border-radius: 9px; background: #eaf4ff; color: #24468f !important; }
+.lesson-quiz { margin-top: 18px; padding-top: 15px; border-top: 1px solid #e7edf7; }
+.lesson-quiz label { display: block; color: #293f6c; font-size: 12px; font-weight: 700; margin-bottom: 8px; }
+.lesson-quiz > div { display: flex; gap: 8px; }
+.lesson-quiz input { min-width: 0; flex: 1; border: 1px solid #dfe7f3; border-radius: 8px; padding: 10px; }
+.lesson-feedback { min-height: 18px; font-weight: 700; }
+
 .section-heading {
   display: flex;
   justify-content: space-between;
@@ -1552,6 +1568,7 @@ footer span {
   }
 
   .bank-layout,
+  .lesson-grid,
   .dashboard-grid,
   .room-layout,
   .character-layout {

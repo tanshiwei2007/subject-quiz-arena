@@ -80,19 +80,18 @@ function openApp() {
 
 // Shows only the selected section and updates the tab highlight.
 function selectHomeTab(tabName) {
-  const sections = ["character-creator", "rooms", "question-bank", "power-up-shop"];
+  const sections = ["character-creator", "rooms", "question-bank", "lessons", "power-up-shop"];
   document.querySelector("[data-home-section]").hidden = false;
   sections.forEach((id) => {
     const section = document.getElementById(id);
     if (section) section.hidden = id !== tabName;
   });
-  const target = tabName === "home" ? document.querySelector("#home .hero") : document.getElementById(tabName);
   document.querySelectorAll("[data-tab]").forEach((button) => {
     const active = button.dataset.tab === tabName && button.matches(".tab-button, .top-nav a");
     button.classList.toggle("active", active);
     if (button.matches("a")) active ? button.setAttribute("aria-current", "page") : button.removeAttribute("aria-current");
   });
-  target.scrollIntoView({ behavior: "smooth", block: "start" });
+  document.querySelector("#home").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 // Opens registration again from the signed-in app.
@@ -415,6 +414,7 @@ function initializeHome() {
   renderHistory();
   document.querySelector("#question-form").addEventListener("submit", addQuestion);
   document.querySelector("#question-list").addEventListener("click", deleteQuestion);
+  document.querySelectorAll(".lesson-quiz").forEach((form) => form.addEventListener("submit", checkLessonAnswer));
   document.querySelector("#start-quiz").addEventListener("click", startQuiz);
   ["#character-gender", "#character-skin", "#character-top", "#character-bottom", "#character-hat", "#character-glasses", "#character-shoes"].forEach((selector) => document.querySelector(selector).addEventListener("change", saveCharacter));
   document.querySelector("#history-list").addEventListener("click", deleteMatch);
@@ -431,6 +431,20 @@ function initializeHome() {
   initializeAuth();
   renderRooms();
   renderShop();
+}
+
+// Checks a lesson practice answer and shows feedback on the page.
+function checkLessonAnswer(event) {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const input = form.querySelector("input");
+  const feedback = form.querySelector(".lesson-feedback");
+  const answer = input.value.trim().toLowerCase();
+  const correctAnswer = form.dataset.answer;
+  if (!answer) { feedback.textContent = "Type an answer first, then check again."; return; }
+  feedback.textContent = answer === correctAnswer
+    ? "Correct! Great work."
+    : `Not quite. The answer is ${correctAnswer === "12" ? "12" : "the Philippines"}. Try the next lesson!`;
 }
 
 // Connects room, quiz, and shop controls.
