@@ -351,8 +351,41 @@ function renderLessonQuestions() {
   list.innerHTML = questions.length ? questions.map((item, index) => {
     const answerIndex = Number(item.answer);
     const answer = item.choices[answerIndex] || "the marked correct choice";
-    return `<article class="panel lesson-question-card"><span class="count-pill">Question ${index + 1}</span><h3>${escapeText(item.question)}</h3><p><strong>Explanation:</strong> The correct answer is ${String.fromCharCode(65 + answerIndex)}, “${escapeText(answer)}”. Read the question carefully, then compare each choice with this answer.</p><p><strong>Study tip:</strong> Cover the choices and try to recall “${escapeText(answer)}” from the question. Then check why the other choices do not fit.</p></article>`;
+    const explanation = item.explanation || generateExplanation(item.question, item.choices, answerIndex);
+    return `<article class="panel lesson-question-card"><span class="count-pill">Question ${index + 1}</span><h3>${escapeText(item.question)}</h3><p><strong>Correct answer:</strong> ${String.fromCharCode(65 + answerIndex)}, “${escapeText(answer)}”</p><p><strong>Explanation and steps:</strong><br>${escapeText(explanation).replace(/\n/g, "<br>")}</p></article>`;
   }).join("") : '<p class="empty-state">No tutorials yet — add a question in the Question Bank first.</p>';
+}
+
+// Creates a question-specific explanation from the wording and answer choices.
+function generateExplanation(question, choices, answerIndex) {
+  const text = question.toLowerCase();
+  const answer = choices[answerIndex] || "the marked answer";
+  const numberMatch = question.match(/(-?\d+(?:\.\d+)?)\s*([+\-×÷*/])\s*(-?\d+(?:\.\d+)?)/);
+  if (numberMatch) {
+    const left = Number(numberMatch[1]); const right = Number(numberMatch[3]);
+    const operator = { "×": "*", "÷": "/" }[numberMatch[2]] || numberMatch[2];
+    const result = operator === "+" ? left + right : operator === "-" ? left - right : operator === "*" ? left * right : left / right;
+    return `Step 1: Identify the operation ${numberMatch[1]} ${numberMatch[2]} ${numberMatch[3]}.\nStep 2: Calculate it: ${numberMatch[1]} ${numberMatch[2]} ${numberMatch[3]} = ${result}.\nStep 3: This matches ${answer}.`;
+  }
+  if (/\b(constant|const keyword|declare a constant)\b/.test(text) && /c#|c sharp/.test(text)) return "Step 1: In C#, const declares a compile-time constant and requires a value when it is declared.\nStep 2: Its value cannot be assigned again later, which protects fixed values from accidental changes.\nStep 3: Therefore const is the keyword used for a constant variable.";
+  if (/\bhexagon\b/.test(text)) return "Step 1: Recall that a polygon's name tells you how many straight sides it has.\nStep 2: A hexagon has six sides and six angles.\nStep 3: Count the edges around the shape to confirm the answer.";
+  if (/\b9\s*[-−]\s*4\b/.test(text)) return "Step 1: Start at 9.\nStep 2: Subtract 4 by counting back four steps: 8, 7, 6, 5.\nStep 3: So 9 − 4 = 5.";
+  const equation = question.match(/(-?\d*)\s*x\s*([+\-])\s*(\d+)\s*=\s*(\d+)/i);
+  if (equation) {
+    const coefficient = Number(equation[1] || 1); const offset = Number(equation[3]); const target = Number(equation[4]);
+    const isolated = equation[2] === "+" ? target - offset : target + offset;
+    return `Step 1: Undo ${equation[2] === "+" ? "adding" : "subtracting"} ${offset}: ${coefficient}x = ${target} ${equation[2] === "+" ? "−" : "+"} ${offset} = ${isolated}.\nStep 2: Divide both sides by ${coefficient}: x = ${isolated} ÷ ${coefficient} = ${isolated / coefficient}.\nStep 3: Substitute that value back into the equation to check it.`;
+  }
+  const topic = explanationTopic(text);
+  const alternatives = choices.filter((choice, index) => index !== answerIndex).map((choice) => `“${choice}”`).join(", ");
+  return `Step 1: Identify the topic: ${topic}.\nStep 2: The answer “${answer}” fits because it directly answers what the question asks about ${topic}.\nStep 3: Compare the alternatives (${alternatives}); each names a different choice, so check which one matches the question's clue most precisely.`;
+}
+
+// Names the subject area suggested by common question keywords.
+function explanationTopic(text) {
+  const topics = [[/html/, "HTML, the markup used to structure web pages"], [/css/, "CSS, the rules that style web page elements"], [/javascript|\bjs\b|loop|variable/, "programming concepts and how code behaves"], [/planet|solar system|space/, "astronomy and objects in the solar system"], [/capital|country|continent|geography/, "geography and places on Earth"], [/history|historical|century|war/, "history and events in the past"], [/science|force|matter|cell|energy/, "science and the concept named in the question"], [/\bmath|equation|solve|calculate|what is/, "the mathematical operation or relationship in the question"]];
+  const match = topics.find(([pattern]) => pattern.test(text));
+  return match ? match[1] : `the specific subject “${text.slice(0, 90)}”`;
 }
 
 // Shows the current question bank.
@@ -403,11 +436,12 @@ function addQuestion(event) {
   const question = document.querySelector("#question-text").value.trim();
   const choices = ["#choice-a", "#choice-b", "#choice-c", "#choice-d"].map((selector) => document.querySelector(selector).value.trim());
   const answer = document.querySelector("#correct-answer").value;
+  const explanation = document.querySelector("#question-explanation").value.trim();
   if (!question || choices.some((choice) => !choice) || answer === "") {
     message.textContent = "Fill in the question, all four choices, and the correct answer.";
     return;
   }
-  questions.push({ question, choices, answer: Number(answer) });
+  questions.push({ question, choices, answer: Number(answer), explanation });
   saveQuestions();
   renderQuestions();
   event.target.reset();

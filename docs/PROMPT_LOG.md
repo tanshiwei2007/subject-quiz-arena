@@ -326,3 +326,13 @@ Connected the button to the existing Lessons tutorial page.
 - Result: Worked; static checks passed, browser interaction was not run.
 - What I checked or changed myself: STUDENT TO FILL IN
 - Commit: STUDENT TO FILL IN
+## Entry 25 - 2026-12-15 13:30
+- Tool and model: Codex, GPT-6
+- Goal: Replace repeated Tutorial boilerplate with question-specific explanations and add an optional custom explanation field.
+- Prompt (exact): (see conversation)
+- What the agent did: Added topic-aware explanations for arithmetic, linear equations, C# constants, hexagons, and keyword-based or custom questions.
+Added an optional Tutorial / Explanation field; custom notes are saved with questions and shown in Tutorial cards.
+- Files changed: index.html, script.js, docs/PROMPT_LOG.md
+- Result: Worked; browser interaction and refresh checks were not run.
+- What I checked or changed myself: STUDENT TO FILL IN
+- Commit: STUDENT TO FILL IN
