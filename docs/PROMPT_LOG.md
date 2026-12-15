@@ -6,6 +6,16 @@ The log-prompt skill adds an entry after every task. Check each entry, then fill
 
 <!-- Entries start below this line -->
 
+## Entry 26 - 2026-12-15
+- Tool and model: Codex, GPT-6
+- Goal: Rename Lessons to Tutorial and fix creating a Question Bank question.
+- Prompt (exact): "help me to change Lessons > Tutorial then why the question bank dosent work ? l cannot create a new question?"
+- What the agent did: Changed the Lessons navigation and page title to Tutorial. Updated Question Bank loading, adding, and deleting to use browser localStorage instead of requiring the SQL Server API.
+- Files changed: index.html, script.js, docs/PROMPT_LOG.md
+- Result: JavaScript syntax check and git diff whitespace check passed. Browser valid-input, empty-input, and refresh interactions were not run.
+- What I checked or changed myself: STUDENT TO FILL IN
+- Commit: STUDENT TO FILL IN
+
 ## Entry 23 - 2026-12-15 17:30
 - Tool and model: Codex, GPT-6
 - Goal: Replace SQLite Question Bank storage with Microsoft SQL Server.
