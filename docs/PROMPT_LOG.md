@@ -6,6 +6,21 @@ The log-prompt skill adds an entry after every task. Check each entry, then fill
 
 <!-- Entries start below this line -->
 
+## Entry 23 - 2026-12-15 17:30
+- Tool and model: Codex, GPT-6
+- Goal: Replace SQLite Question Bank storage with Microsoft SQL Server.
+- Prompt (exact): "Please switch the Question Bank database from SQLite to Microsoft SQL Server (MSSQL) so I can view and manage the database in SQL Server Management Studio (SSMS):\
+\
+1\. Use the `mssql` Node.js package to connect to my local SQL Server instance (`LAPTOP-53C9VAFT\SQLEXPRESS02` with Windows Authentication, or via configurable `.env` connection settings) and create a database named `SubjectQuizArena` with a `Questions` table.\
+2\. Provide a clean T-SQL script (`schema.sql` / `seed.sql`) that I can also run directly inside SSMS to create the `Questions` table and insert the starter questions.\
+3\. Update the Node server routes so adding, viewing, and deleting questions in the Question Bank reads and writes directly to this SQL Server database."
+- What the agent did: Replaced SQLite server queries with parameterized SQL Server routes, default Windows Authentication, and optional `.env` settings.
+Added SSMS-ready schema and seed scripts, starter-only seeding, setup documentation, and test notes.
+- Files changed: server.js, package.json, package-lock.json, .env.example, database/schema.sql, database/seed.sql, README.md, docs/SPEC.md, docs/TESTS.md, docs/PROMPT_LOG.md
+- Result: Partly worked; syntax/dependency checks passed, but SQL Server connectivity and SSMS execution were not available to verify.
+- What I checked or changed myself: STUDENT TO FILL IN
+- Commit: STUDENT TO FILL IN
+
 ## Entry 22 - 2026-12-15 00:30
 - Tool and model: Codex, GPT-6
 - Goal: Add a 20-question easy/hard lesson practice bank with add-to-bank and delete controls.

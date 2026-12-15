@@ -8,7 +8,7 @@ An assignment project for practicing subject questions in a Quizizz-inspired qui
 ## Features
 1. Question bank and home page
    - Check: Home shows Start Quiz, Question Bank, points, Match History, and Power-Up Shop.
-   - Check: Twenty built-in sample questions load, and custom questions can be added and deleted.
+   - Check: Starter questions load from the Microsoft SQL Server database, and custom questions can be added and deleted through the server.
 2. Timed quiz and scoring
    - Check: A quiz uses up to 20 questions with a 30-second timer and four colored answer choices.
    - Check: Correct answers earn speed-based points and a 120-point streak bonus; wrong answers and timeouts reset the streak.
@@ -31,4 +31,4 @@ An assignment project for practicing subject questions in a Quizizz-inspired qui
    - Check: Lesson questions can be edited or deleted, and edits persist in localStorage.
    - Check: Players can add lesson questions with four choices and a correct answer; new questions persist in localStorage.
 ## Not in this version
-- Online multiplayer, backend accounts, or server-based storage.
+- Online multiplayer and backend accounts.
