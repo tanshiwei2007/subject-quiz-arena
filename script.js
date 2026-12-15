@@ -96,6 +96,7 @@ function selectHomeTab(tabName) {
 
 // Opens the Lessons view from the Hero button.
 function openLessons() {
+  renderLessonQuestions();
   document.querySelector("[data-home-section]").hidden = true;
   document.querySelectorAll("#home > .section").forEach((section) => { section.hidden = true; });
   document.querySelector("#lessons").hidden = false;
@@ -364,7 +365,13 @@ function saveLessonQuestions() { localStorage.setItem("quizLessonQuestions", JSO
 function renderLessonQuestions() {
   const list = document.querySelector("#lesson-questions");
   if (!list) return;
-  list.innerHTML = lessonQuestions.map((item) => `<article class="panel lesson-question-card"><span class="count-pill">${item.difficulty}</span><h3>${escapeText(item.question)}</h3><div class="lesson-choice-grid">${item.choices.map((choice, index) => `<button class="lesson-choice answer-color-${index}" type="button" data-lesson-answer="${item.id}" data-choice="${index}">${String.fromCharCode(65 + index)} · ${escapeText(choice)}</button>`).join("")}</div><p class="lesson-feedback" data-feedback="${item.id}" aria-live="polite"></p><div class="lesson-actions"><button class="button button-blue" type="button" data-add-lesson="${item.id}">Add to Question Bank</button><button class="button button-blue" type="button" data-edit-lesson="${item.id}">Edit</button><button class="delete-button" type="button" data-delete-lesson="${item.id}">Delete lesson question</button></div><form class="lesson-edit-form" data-edit-form="${item.id}" hidden><label>Question text<input name="question" value="${escapeText(item.question)}" required></label>${item.choices.map((choice, index) => `<label>Answer ${String.fromCharCode(65 + index)}<input name="choice${index}" value="${escapeText(choice)}" required></label>`).join("")}<label>Correct answer<select name="answer">${item.choices.map((choice, index) => `<option value="${index}" ${item.answer === index ? "selected" : ""}>${String.fromCharCode(65 + index)}</option>`).join("")}</select></label><p class="lesson-edit-message" aria-live="polite"></p><button class="button button-blue" type="submit">Save changes</button></form></article>`).join("");
+  const count = document.querySelector("#tutorial-count");
+  if (count) count.textContent = `${questions.length} tutorials`;
+  list.innerHTML = questions.length ? questions.map((item, index) => {
+    const answerIndex = Number(item.answer);
+    const answer = item.choices[answerIndex] || "the marked correct choice";
+    return `<article class="panel lesson-question-card"><span class="count-pill">Question ${index + 1}</span><h3>${escapeText(item.question)}</h3><p><strong>Explanation:</strong> The correct answer is ${String.fromCharCode(65 + answerIndex)}, “${escapeText(answer)}”. Read the question carefully, then compare each choice with this answer.</p><p><strong>Study tip:</strong> Cover the choices and try to recall “${escapeText(answer)}” from the question. Then check why the other choices do not fit.</p></article>`;
+  }).join("") : '<p class="empty-state">No tutorials yet — add a question in the Question Bank first.</p>';
 }
 
 // Handles practice answers and lesson question management clicks.
@@ -476,6 +483,7 @@ function addQuestion(event) {
   renderQuestions();
   event.target.reset();
   message.textContent = "Question added to your bank.";
+  renderLessonQuestions();
 }
 
 // Removes the selected question from the bank.
@@ -485,6 +493,7 @@ function deleteQuestion(event) {
   questions.splice(Number(index), 1);
   saveQuestions();
   renderQuestions();
+  renderLessonQuestions();
 }
 
 // Escapes text before showing it as markup.
@@ -505,10 +514,6 @@ function initializeHome() {
   document.querySelector("#total-points").textContent = totalPoints.toLocaleString();
   renderQuestions();
   renderLessonQuestions();
-  document.querySelector("#lesson-questions").addEventListener("click", handleLessonQuestionClick);
-  document.querySelector("#lesson-questions").addEventListener("submit", saveLessonEdit);
-  document.querySelector("#lesson-add-form").addEventListener("submit", addLessonQuestion);
-  document.querySelector("#start-lesson-quiz").addEventListener("click", startLessonQuiz);
   renderHistory();
   document.querySelector("#question-form").addEventListener("submit", addQuestion);
   document.querySelector("#question-list").addEventListener("click", deleteQuestion);
