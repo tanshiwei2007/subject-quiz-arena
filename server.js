@@ -23,23 +23,41 @@ function connectionSettings(database) {
       pool: { max: 10, min: 0, idleTimeoutMillis: 30000 }
     } };
   }
-  return { driver: windowsSql, config: {
-    server,
-    database,
-    options: { trustedConnection: true, trustServerCertificate: true, instanceName },
+  const serverName = instanceName ? `${server}\\${instanceName}` : server;
+  const drivers = [
+    "ODBC Driver 18 for SQL Server",
+    "ODBC Driver 17 for SQL Server",
+    "SQL Server"
+  ];
+  return { driver: windowsSql, configs: drivers.map((odbcDriver) => ({
+    connectionString: `Driver={${odbcDriver}};Server=${serverName};Database=${database};Trusted_Connection=Yes;TrustServerCertificate=Yes;Encrypt=Optional;`,
     pool: { max: 10, min: 0, idleTimeoutMillis: 30000 }
-  } };
+  })) };
 }
 
 // Creates the application database and ensures the Questions table exists.
 async function prepareDatabase() {
   const connection = connectionSettings("master");
-  const master = await connection.driver.connect(connection.config);
+  let master;
+  let lastError;
+  let selectedDriverIndex = 0;
+  const configs = connection.configs || [connection.config];
+  for (const [index, config] of configs.entries()) {
+    try {
+      master = await connection.driver.connect(config);
+      selectedDriverIndex = index;
+      break;
+    } catch (error) {
+      lastError = error;
+    }
+  }
+  if (!master) throw lastError;
   await master.request().input("databaseName", sql.NVarChar, databaseName)
     .query("IF DB_ID(@databaseName) IS NULL EXEC(N'CREATE DATABASE [' + REPLACE(@databaseName, N']', N']]') + N']')");
   await master.close();
   const databaseSettings = connectionSettings(databaseName);
-  const database = await databaseSettings.driver.connect(databaseSettings.config);
+  const databaseConfig = databaseSettings.configs ? databaseSettings.configs[selectedDriverIndex] : databaseSettings.config;
+  const database = await databaseSettings.driver.connect(databaseConfig);
   const schema = fs.readFileSync(path.join(__dirname, "database", "schema.sql"), "utf8");
   await database.request().batch(schema);
   const result = await database.request().query("SELECT COUNT(*) AS count FROM dbo.Questions");

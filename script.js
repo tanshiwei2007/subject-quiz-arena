@@ -237,11 +237,22 @@ function characterIsReady(messageSelector) {
   return false;
 }
 
-// Loads questions saved in this browser.
-function loadQuestions() {
-  questions = readList(storageKeys.questions);
-  renderQuestions();
-  renderLessonQuestions();
+// Loads questions from the SQL Server API and reports connection errors.
+async function loadQuestions() {
+  const message = document.querySelector("#form-message");
+  try {
+    const response = await fetch("/api/questions");
+    if (!response.ok) throw new Error("Question API request failed.");
+    questions = await response.json();
+    renderQuestions();
+    renderLessonQuestions();
+    message.textContent = "Questions loaded from the database.";
+  } catch {
+    questions = [];
+    renderQuestions();
+    renderLessonQuestions();
+    message.textContent = "Could not load questions. Check that the server and SQL Server are running.";
+  }
 }
 
 // Reads a saved number and uses zero if it is missing.
@@ -421,8 +432,8 @@ function deleteMatch(event) {
   renderHistory();
 }
 
-// Adds a custom question after checking every field.
-function addQuestion(event) {
+// Adds a custom question to SQL Server after checking every field.
+async function addQuestion(event) {
   event.preventDefault();
   const message = document.querySelector("#form-message");
   const question = document.querySelector("#question-text").value.trim();
@@ -433,22 +444,30 @@ function addQuestion(event) {
     message.textContent = "Fill in the question, all four choices, and the correct answer.";
     return;
   }
-  questions.push({ id: Date.now(), question, choices, answer: Number(answer), explanation });
-  localStorage.setItem(storageKeys.questions, JSON.stringify(questions));
-  renderQuestions();
-  renderLessonQuestions();
-  event.target.reset();
-  message.textContent = "Question added and saved in this browser.";
+  try {
+    const response = await fetch("/api/questions", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question, choices, answer: Number(answer), explanation }) });
+    if (!response.ok) throw new Error("Question save failed.");
+    event.target.reset();
+    message.textContent = "Question added to the database.";
+    await loadQuestions();
+  } catch {
+    message.textContent = "Could not save the question. Check that the server and SQL Server are running.";
+  }
 }
 
-// Removes the selected question from the bank.
-function deleteQuestion(event) {
-  const index = event.target.dataset.delete;
-  if (index === undefined) return;
-  questions.splice(Number(index), 1);
-  localStorage.setItem(storageKeys.questions, JSON.stringify(questions));
-  renderQuestions();
-  renderLessonQuestions();
+// Removes the selected question from SQL Server.
+async function deleteQuestion(event) {
+  const index = Number(event.target.dataset.delete);
+  if (!Number.isInteger(index) || !questions[index]) return;
+  const message = document.querySelector("#form-message");
+  try {
+    const response = await fetch(`/api/questions/${encodeURIComponent(questions[index].id)}`, { method: "DELETE" });
+    if (!response.ok) throw new Error("Question delete failed.");
+    message.textContent = "Question deleted from the database.";
+    await loadQuestions();
+  } catch {
+    message.textContent = "Could not delete the question. Check that the server and SQL Server are running.";
+  }
 }
 
 // Escapes text before showing it as markup.
@@ -467,8 +486,6 @@ function initializeHome() {
   selectHomeTab("home");
   document.querySelector(".bottom-tabs").hidden = true;
   document.querySelector("#total-points").textContent = totalPoints.toLocaleString();
-  renderQuestions();
-  renderLessonQuestions();
   renderHistory();
   document.querySelector("#question-form").addEventListener("submit", addQuestion);
   document.querySelector("#question-list").addEventListener("click", deleteQuestion);

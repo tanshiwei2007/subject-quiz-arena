@@ -5,7 +5,7 @@
 | # | Check | Steps | Expected result | Result / evidence |
 | --- | --- | --- | --- | --- |
 | 1 | Startup and seed | Start Node while the configured SQL Server instance is running; inspect `SubjectQuizArena.dbo.Questions` in SSMS. | Database and table are created, and starter questions are inserted once. | Not run in this session; the local SQL Server instance was not verified. |
-| 2 | Question API | Load the Question Bank, add a valid question, restart/refresh, then delete it. | List/add/delete actions use SQL Server and data persists after refresh. | JavaScript and server syntax checked; SQL integration needs a running configured SQL Server. |
+| 2 | Question API | Load the Question Bank, add a valid question, restart/refresh, then delete it. | List/add/delete actions use SQL Server and data persists after refresh. | Question Bank uses GET/POST/DELETE API calls; static syntax checks passed. Live SQL integration needs a running configured SQL Server. |
 | 3 | Invalid question | Submit blank question fields and try a non-positive/non-numeric delete ID. | Add returns 400 with an inline form message; invalid delete returns 400. | Add request validation inspected; live API request not run without SQL Server. |
 | 4 | SSMS scripts | Run `database/schema.sql`, then `database/seed.sql` in SSMS. | `SubjectQuizArena.dbo.Questions` is created and starter data inserted without duplicates on repeat. | Script contents reviewed; not executed in this session. |
 

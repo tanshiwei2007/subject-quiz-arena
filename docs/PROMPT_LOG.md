@@ -6,6 +6,31 @@ The log-prompt skill adds an entry after every task. Check each entry, then fill
 
 <!-- Entries start below this line -->
 
+## Entry 27 - 2026-12-15 14:13
+- Tool and model: Codex, GPT-6
+- Goal: Reconnect Question Bank loading, adding, and deleting to the SQL Server API.
+- Prompt (exact): "Please reconnect the Question Bank in script.js back to the SQL Server API routes in server.js (GET, POST, DELETE /api/questions) instead of browser localStorage, so that whenever I add or delete a question in the web app, it saves directly into the SQL Server database SubjectQuizArena (dbo.Questions)."
+- What the agent did: Updated question loading to fetch from GET /api/questions and create/delete actions to use POST and DELETE.
+Added inline success and connection error messages; removed Question Bank localStorage reads and writes.
+- Files changed: script.js, docs/PROMPT_LOG.md
+- Result: Worked; API calls and syntax were checked, but live SQL Server actions need a configured running database.
+- What I checked or changed myself: STUDENT TO FILL IN
+- Commit: STUDENT TO FILL IN
+## Entry 26 - 2026-12-15 14:16
+- Tool and model: Codex, GPT-6
+- Goal: Fix the Windows SQL Server ODBC connection used by npm start.
+- Prompt (exact): "When running `npm start`, `msnodesqlv8` throws:\
+`[Microsoft][ODBC Driver Manager] Data source name not found and no default driver specified`\
+\
+Please fix the SQL Server connection in `server.js` so it works out of the box on modern Windows SQL Server setups:\
+1\. Auto-detect or explicitly specify the installed Windows ODBC driver in the `msnodesqlv8` connection string (try `ODBC Driver 18 for SQL Server`, `ODBC Driver 17 for SQL Server`, or `SQL Server`, with `Trusted_Connection=Yes;TrustServerCertificate=Yes;Encrypt=Optional;` for `LAPTOP-53C9VAFT\\SQLEXPRESS02`).\
+2\. Make sure `npm start` connects cleanly to `SubjectQuizArena` on `LAPTOP-53C9VAFT\\SQLEXPRESS02` without requiring a manual `.env` file."
+- What the agent did: Added Windows authentication connection strings for ODBC Driver 18, Driver 17, and SQL Server, trying each until one connects.\nKept the selected driver for both master and SubjectQuizArena connections and retained environment overrides.
+- Files changed: server.js, docs/PROMPT_LOG.md
+- Result: Partly worked; JavaScript syntax check passed, live SQL Server connection was not verified.
+- What I checked or changed myself: STUDENT TO FILL IN
+- Commit: STUDENT TO FILL IN
+
 ## Entry 26 - 2026-12-15
 - Tool and model: Codex, GPT-6
 - Goal: Rename Lessons to Tutorial and fix creating a Question Bank question.
@@ -370,5 +395,15 @@ Connected the button to the existing Lessons tutorial page.
 Added an optional Tutorial / Explanation field; custom notes are saved with questions and shown in Tutorial cards.
 - Files changed: index.html, script.js, docs/PROMPT_LOG.md
 - Result: Worked; browser interaction and refresh checks were not run.
+- What I checked or changed myself: STUDENT TO FILL IN
+- Commit: STUDENT TO FILL IN
+## Entry 22 - 2026-12-15 14:12
+- Tool and model: Codex, GPT-6
+- Goal: Add short Mathematics and Geography lessons to a Lessons tab.
+- Prompt (exact): "帮我generate一个教学的lesson（比如： 数学（+-*/） 和 地理（guess the country）），然后放在tabs。"
+- What the agent did: Added a Lessons tab with a four-operations math guide and country-clue geography lesson.
+Added practice inputs with on-page feedback and responsive lesson cards.
+- Files changed: index.html, style.css, script.js, docs/PROMPT_LOG.md
+- Result: Worked; syntax check passed, browser verification was not completed.
 - What I checked or changed myself: STUDENT TO FILL IN
 - Commit: STUDENT TO FILL IN
