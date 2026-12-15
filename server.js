@@ -53,7 +53,7 @@ async function prepareDatabase() {
   }
   if (!master) throw lastError;
   await master.request().input("databaseName", sql.NVarChar, databaseName)
-    .query("IF DB_ID(@databaseName) IS NULL EXEC(N'CREATE DATABASE [' + REPLACE(@databaseName, N']', N']]') + N']')");
+    .query("IF DB_ID(@databaseName) IS NULL BEGIN DECLARE @createDatabaseSql NVARCHAR(300) = N'CREATE DATABASE ' + QUOTENAME(@databaseName); EXEC sp_executesql @createDatabaseSql; END");
   await master.close();
   const databaseSettings = connectionSettings(databaseName);
   const databaseConfig = databaseSettings.configs ? databaseSettings.configs[selectedDriverIndex] : databaseSettings.config;

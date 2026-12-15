@@ -6,6 +6,20 @@ The log-prompt skill adds an entry after every task. Check each entry, then fill
 
 <!-- Entries start below this line -->
 
+## Entry 28 - 2026-12-15 14:26
+- Tool and model: Codex, GPT-6
+- Goal: Remove the remaining SQLite style REPLACE expression from the SQL Server startup query.
+- Prompt (exact): "ODBC connection succeeded, but `npm start` fails on startup with:\
+`Incorrect syntax near 'REPLACE'.`\
+\
+Please check `server.js` for any leftover SQLite syntax (such as `INSERT OR REPLACE` or `REPLACE INTO`) and replace it with valid SQL Server T-SQL syntax (e.g., `IF NOT EXISTS (...) INSERT INTO dbo.Questions ...` or standard `INSERT INTO`), matching `database/schema.sql` and `database/seed.sql`."
+- What the agent did: Replaced the `REPLACE()` database-name escaping expression with SQL Server `QUOTENAME()` and `sp_executesql` in the database creation check.
+Confirmed the seed and schema use standard SQL Server T-SQL inserts and found no SQLite INSERT OR REPLACE or REPLACE INTO statements in `server.js`.
+- Files changed: server.js, docs/PROMPT_LOG.md
+- Result: Worked; startup query uses SQL Server syntax, but live `npm start` against the database was not run.
+- What I checked or changed myself: STUDENT TO FILL IN
+- Commit: STUDENT TO FILL IN
+
 ## Entry 27 - 2026-12-15 14:13
 - Tool and model: Codex, GPT-6
 - Goal: Reconnect Question Bank loading, adding, and deleting to the SQL Server API.
