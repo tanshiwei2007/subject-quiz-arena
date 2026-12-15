@@ -1,0 +1,10 @@
+CREATE TABLE IF NOT EXISTS questions (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  question TEXT NOT NULL,
+  choice_a TEXT NOT NULL,
+  choice_b TEXT NOT NULL,
+  choice_c TEXT NOT NULL,
+  choice_d TEXT NOT NULL,
+  answer INTEGER NOT NULL CHECK (answer BETWEEN 0 AND 3),
+  explanation TEXT NOT NULL DEFAULT ''
+);

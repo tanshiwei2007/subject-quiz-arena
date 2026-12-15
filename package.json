@@ -4,11 +4,13 @@
   "private": true,
   "description": "Ionic Core Subject Quiz Arena",
   "scripts": {
-    "start": "http-server . -p 4173 -c-1",
+    "start": "node server.js",
     "check": "node --check script.js"
   },
   "dependencies": {
-    "@ionic/core": "^8.7.6"
+    "@ionic/core": "^8.7.6",
+    "better-sqlite3": "^13.2.0",
+    "express": "^5.3.0"
   },
   "devDependencies": {
     "http-server": "^14.1.1"

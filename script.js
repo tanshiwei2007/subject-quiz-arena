@@ -1,5 +1,5 @@
 const storageKeys = { questions: "quizQuestions", points: "quizPoints", powerUps: "quizPowerUps", history: "quizMatchHistory", rooms: "quizRooms", character: "quizCharacter", matchCount: "quizMatchCount", accounts: "quizAccounts", session: "quizSignedInEmail", darkMode: "quizDarkMode" };
-let questions = loadQuestions();
+let questions = [];
 let totalPoints = readNumber(storageKeys.points);
 let matchHistory = readList(storageKeys.history);
 let quizQuestions = [];
@@ -237,14 +237,13 @@ function characterIsReady(messageSelector) {
   return false;
 }
 
-// Reads saved questions or starts with the sample set.
-function loadQuestions() {
-  try {
-    const savedQuestions = JSON.parse(localStorage.getItem(storageKeys.questions));
-    return Array.isArray(savedQuestions) && savedQuestions.length ? savedQuestions : [...sampleQuestions];
-  } catch {
-    return [...sampleQuestions];
-  }
+// Loads questions from the local SQL server.
+async function loadQuestions() {
+  const response = await fetch("/api/questions");
+  if (!response.ok) throw new Error("Could not load questions from the database.");
+  questions = await response.json();
+  renderQuestions();
+  renderLessonQuestions();
 }
 
 // Reads a saved number and uses zero if it is missing.
@@ -337,11 +336,6 @@ function removeWrongAnswers() {
   wrongButtons.sort(() => Math.random() - 0.5).slice(0, 2).forEach((button) => { button.hidden = true; });
 }
 
-// Saves questions in this browser.
-function saveQuestions() {
-  localStorage.setItem(storageKeys.questions, JSON.stringify(questions));
-}
-
 // Shows tutorial tips for questions in the bank.
 function renderLessonQuestions() {
   const list = document.querySelector("#lesson-questions");
@@ -430,7 +424,7 @@ function deleteMatch(event) {
 }
 
 // Adds a custom question after checking every field.
-function addQuestion(event) {
+async function addQuestion(event) {
   event.preventDefault();
   const message = document.querySelector("#form-message");
   const question = document.querySelector("#question-text").value.trim();
@@ -441,22 +435,25 @@ function addQuestion(event) {
     message.textContent = "Fill in the question, all four choices, and the correct answer.";
     return;
   }
-  questions.push({ question, choices, answer: Number(answer), explanation });
-  saveQuestions();
-  renderQuestions();
-  event.target.reset();
-  message.textContent = "Question added to your bank.";
-  renderLessonQuestions();
+  try {
+    const response = await fetch("/api/questions", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question, choices, answer: Number(answer), explanation }) });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || "Could not save the question.");
+    await loadQuestions();
+    event.target.reset();
+    message.textContent = "Question added to the SQL question bank.";
+  } catch (error) { message.textContent = error.message; }
 }
 
 // Removes the selected question from the bank.
-function deleteQuestion(event) {
+async function deleteQuestion(event) {
   const index = event.target.dataset.delete;
   if (index === undefined) return;
-  questions.splice(Number(index), 1);
-  saveQuestions();
-  renderQuestions();
-  renderLessonQuestions();
+  try {
+    const response = await fetch(`/api/questions/${questions[Number(index)].id}`, { method: "DELETE" });
+    if (!response.ok) throw new Error("Could not delete that question.");
+    await loadQuestions();
+  } catch (error) { document.querySelector("#form-message").textContent = error.message; }
 }
 
 // Escapes text before showing it as markup.
@@ -498,6 +495,7 @@ function initializeHome() {
   initializeAuth();
   renderRooms();
   renderShop();
+  loadQuestions().catch((error) => { document.querySelector("#form-message").textContent = `${error.message} Start the app with npm start.`; });
 }
 
 // Connects room, quiz, and shop controls.
