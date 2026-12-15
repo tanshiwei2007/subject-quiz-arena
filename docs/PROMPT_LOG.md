@@ -293,3 +293,14 @@ Added a blue cart Shop shortcut and made the app brand return to Home.
 - Result: Partly worked; JavaScript syntax and diff checks passed, but browser interaction and refresh checks were blocked when the browser session failed to open.
 - What I checked or changed myself: STUDENT TO FILL IN
 - Commit: STUDENT TO FILL IN
+
+## Entry 22 - 2026-12-15 11:04
+- Tool and model: Codex, GPT-6
+- Goal: Fix lesson editing, add lesson questions to the bank, and start lessons in quiz gameplay.
+- Prompt (exact): "why the edit dosent work if l click save change it dosent work, and where is my add to question(Lessons) and l want click Start Lessons return look like a Start Quiz inside of subject quiz"
+- What the agent did: Fixed lesson edit submission to read the submitted form and save the edited question.
+Added an Add to Question Bank action to each lesson and a Start Lesson Quiz button that opens the timed quiz screen.
+- Files changed: index.html, script.js, docs/PROMPT_LOG.md
+- Result: Partly worked; code changes and diff whitespace check completed, but browser interaction and refresh were not checked.
+- What I checked or changed myself: STUDENT TO FILL IN
+- Commit: STUDENT TO FILL IN

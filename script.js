@@ -364,25 +364,30 @@ function saveLessonQuestions() { localStorage.setItem("quizLessonQuestions", JSO
 function renderLessonQuestions() {
   const list = document.querySelector("#lesson-questions");
   if (!list) return;
-  list.innerHTML = lessonQuestions.map((item) => `<article class="panel lesson-question-card"><span class="count-pill">${item.difficulty}</span><h3>${escapeText(item.question)}</h3><div class="lesson-choice-grid">${item.choices.map((choice, index) => `<button class="lesson-choice answer-color-${index}" type="button" data-lesson-answer="${item.id}" data-choice="${index}">${String.fromCharCode(65 + index)} · ${escapeText(choice)}</button>`).join("")}</div><p class="lesson-feedback" data-feedback="${item.id}" aria-live="polite"></p><div class="lesson-actions"><button class="button button-blue" type="button" data-edit-lesson="${item.id}">Edit</button><button class="delete-button" type="button" data-delete-lesson="${item.id}">Delete lesson question</button></div><form class="lesson-edit-form" data-edit-form="${item.id}" hidden><label>Question text<input name="question" value="${escapeText(item.question)}" required></label>${item.choices.map((choice, index) => `<label>Answer ${String.fromCharCode(65 + index)}<input name="choice${index}" value="${escapeText(choice)}" required></label>`).join("")}<label>Correct answer<select name="answer">${item.choices.map((choice, index) => `<option value="${index}" ${item.answer === index ? "selected" : ""}>${String.fromCharCode(65 + index)}</option>`).join("")}</select></label><p class="lesson-edit-message" aria-live="polite"></p><button class="button button-blue" type="submit">Save changes</button></form></article>`).join("");
+  list.innerHTML = lessonQuestions.map((item) => `<article class="panel lesson-question-card"><span class="count-pill">${item.difficulty}</span><h3>${escapeText(item.question)}</h3><div class="lesson-choice-grid">${item.choices.map((choice, index) => `<button class="lesson-choice answer-color-${index}" type="button" data-lesson-answer="${item.id}" data-choice="${index}">${String.fromCharCode(65 + index)} · ${escapeText(choice)}</button>`).join("")}</div><p class="lesson-feedback" data-feedback="${item.id}" aria-live="polite"></p><div class="lesson-actions"><button class="button button-blue" type="button" data-add-lesson="${item.id}">Add to Question Bank</button><button class="button button-blue" type="button" data-edit-lesson="${item.id}">Edit</button><button class="delete-button" type="button" data-delete-lesson="${item.id}">Delete lesson question</button></div><form class="lesson-edit-form" data-edit-form="${item.id}" hidden><label>Question text<input name="question" value="${escapeText(item.question)}" required></label>${item.choices.map((choice, index) => `<label>Answer ${String.fromCharCode(65 + index)}<input name="choice${index}" value="${escapeText(choice)}" required></label>`).join("")}<label>Correct answer<select name="answer">${item.choices.map((choice, index) => `<option value="${index}" ${item.answer === index ? "selected" : ""}>${String.fromCharCode(65 + index)}</option>`).join("")}</select></label><p class="lesson-edit-message" aria-live="polite"></p><button class="button button-blue" type="submit">Save changes</button></form></article>`).join("");
 }
 
 // Handles practice answers and lesson question management clicks.
 function handleLessonQuestionClick(event) {
-  const item = lessonQuestions.find((question) => question.id === (event.target.dataset.lessonAnswer || event.target.dataset.editLesson || event.target.dataset.deleteLesson));
+  const item = lessonQuestions.find((question) => question.id === (event.target.dataset.lessonAnswer || event.target.dataset.editLesson || event.target.dataset.deleteLesson || event.target.dataset.addLesson));
   if (!item) return;
   if (event.target.dataset.lessonAnswer) {
     const feedback = document.querySelector(`[data-feedback="${item.id}"]`);
     feedback.textContent = Number(event.target.dataset.choice) === item.answer ? "Correct! Great work." : `Try again. The correct answer is ${item.choices[item.answer]}.`;
   }
   if (event.target.dataset.editLesson) document.querySelector(`[data-edit-form="${item.id}"]`).hidden = false;
+  if (event.target.dataset.addLesson) {
+    questions.push({ question: item.question, choices: [...item.choices], answer: Number(item.answer) });
+    saveQuestions(); renderQuestions();
+    document.querySelector(`[data-feedback="${item.id}"]`).textContent = "Added to your Question Bank.";
+  }
   if (event.target.dataset.deleteLesson) { lessonQuestions = lessonQuestions.filter((question) => question.id !== item.id); saveLessonQuestions(); renderLessonQuestions(); }
 }
 
 // Saves a lesson edit after checking all required fields.
 function saveLessonEdit(event) {
   event.preventDefault();
-  const form = event.currentTarget;
+  const form = event.target;
   const item = lessonQuestions.find((question) => question.id === form.dataset.editForm);
   const values = new FormData(form);
   const question = String(values.get("question")).trim();
@@ -483,6 +488,7 @@ function initializeHome() {
   renderLessonQuestions();
   document.querySelector("#lesson-questions").addEventListener("click", handleLessonQuestionClick);
   document.querySelector("#lesson-questions").addEventListener("submit", saveLessonEdit);
+  document.querySelector("#start-lesson-quiz").addEventListener("click", startLessonQuiz);
   renderHistory();
   document.querySelector("#question-form").addEventListener("submit", addQuestion);
   document.querySelector("#question-list").addEventListener("click", deleteQuestion);
@@ -504,6 +510,21 @@ function initializeHome() {
   initializeAuth();
   renderRooms();
   renderShop();
+}
+
+// Starts the timed quiz using the saved lesson questions.
+function startLessonQuiz() {
+  if (!characterIsReady("#lesson-start-message")) return;
+  if (!lessonQuestions.length) {
+    document.querySelector("#lesson-start-message").textContent = "Add a lesson question before starting.";
+    return;
+  }
+  document.querySelector("#lesson-start-message").textContent = "";
+  quizQuestions = [...lessonQuestions].sort(() => Math.random() - 0.5).slice(0, 20);
+  quizMode = "solo";
+  botScores = [0, 0, 0, 0];
+  activeRoomCode = "";
+  launchQuiz();
 }
 
 // Checks a lesson practice answer and shows feedback on the page.
