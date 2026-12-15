@@ -6,6 +6,17 @@ The log-prompt skill adds an entry after every task. Check each entry, then fill
 
 <!-- Entries start below this line -->
 
+## Entry 29 - 2026-12-15 15:00
+- Tool and model: Codex, GPT-6
+- Goal: Align project instructions and startup with the existing SQL Server database.
+- Prompt (exact): "Keep SQL Server! I already created the database SubjectQuizArena and table dbo.Questions (plural) on LAPTOP-53C9VAFT\\SQLEXPRESS02. Please update AGENTS.md to match the SQL Server setup so there is no conflict, and make sure everything works smoothly when I run `npm start`."
+- What the agent did: Updated AGENTS.md and README.md to describe SQL Server question storage and localStorage for player progress.
+Changed server startup to connect to the existing database and verify dbo.Questions without creating or seeding database objects.
+- Files changed: AGENTS.md, README.md, server.js, docs/PROMPT_LOG.md
+- Result: Partly worked; static syntax and diff checks passed, but live SQL Server connectivity was not tested.
+- What I checked or changed myself: STUDENT TO FILL IN
+- Commit: STUDENT TO FILL IN
+
 ## Entry 28 - 2026-12-15 14:26
 - Tool and model: Codex, GPT-6
 - Goal: Remove the remaining SQLite style REPLACE expression from the SQL Server startup query.

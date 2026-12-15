@@ -1,6 +1,5 @@
 const express = require("express");
 const path = require("path");
-const fs = require("fs");
 const sql = require("mssql");
 const windowsSql = require("mssql/msnodesqlv8");
 require("dotenv").config();
@@ -35,36 +34,22 @@ function connectionSettings(database) {
   })) };
 }
 
-// Creates the application database and ensures the Questions table exists.
+// Connects to the existing application database and checks its Questions table.
 async function prepareDatabase() {
-  const connection = connectionSettings("master");
-  let master;
+  const connection = connectionSettings(databaseName);
+  let database;
   let lastError;
-  let selectedDriverIndex = 0;
   const configs = connection.configs || [connection.config];
-  for (const [index, config] of configs.entries()) {
+  for (const config of configs) {
     try {
-      master = await connection.driver.connect(config);
-      selectedDriverIndex = index;
+      database = await connection.driver.connect(config);
       break;
     } catch (error) {
       lastError = error;
     }
   }
-  if (!master) throw lastError;
-  await master.request().input("databaseName", sql.NVarChar, databaseName)
-    .query("IF DB_ID(@databaseName) IS NULL BEGIN DECLARE @createDatabaseSql NVARCHAR(300) = N'CREATE DATABASE ' + QUOTENAME(@databaseName); EXEC sp_executesql @createDatabaseSql; END");
-  await master.close();
-  const databaseSettings = connectionSettings(databaseName);
-  const databaseConfig = databaseSettings.configs ? databaseSettings.configs[selectedDriverIndex] : databaseSettings.config;
-  const database = await databaseSettings.driver.connect(databaseConfig);
-  const schema = fs.readFileSync(path.join(__dirname, "database", "schema.sql"), "utf8");
-  await database.request().batch(schema);
-  const result = await database.request().query("SELECT COUNT(*) AS count FROM dbo.Questions");
-  if (result.recordset[0].count === 0) {
-    const seed = fs.readFileSync(path.join(__dirname, "database", "seed.sql"), "utf8");
-    await database.request().batch(seed);
-  }
+  if (!database) throw lastError;
+  await database.request().query("SELECT TOP (0) Id, Question, ChoiceA, ChoiceB, ChoiceC, ChoiceD, Answer, Explanation FROM dbo.Questions");
   return database;
 }
 

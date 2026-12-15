@@ -7,8 +7,9 @@
 ## Tech rules
 - Build the app with Ionic Core web components, plain HTML, CSS, and JavaScript. Do not add a framework or use CDN links.
 - Keep index.html (structure), style.css (look), and script.js (logic) as the three app code files. Dependency manifests and locally installed packages are allowed.
-- Use a small local development server to serve the Ionic package. Keep app data in localStorage and do not add a backend.
-- Save data in the browser with localStorage. No backend or database unless the student asks.
+- Use the local Express server started by `npm start` to serve the Ionic app and its API.
+- Store Question Bank questions in Microsoft SQL Server database `SubjectQuizArena`, table `dbo.Questions`, on `LAPTOP-53C9VAFT\SQLEXPRESS02` by default. Use the existing table; do not silently create or replace the database/table or seed extra questions at startup.
+- Keep accumulated points, owned power-ups, and match history in browser `localStorage`. Do not add another database or backend service.
 
 ## Code style
 - Clear English names: totalPrice, not tp. Use const and let, never var.
@@ -36,7 +37,7 @@
 
 ### Home Page & Navigation
 - Keep the Home Page clean with buttons/sections for: Start Quiz, Question Bank (add/view/delete questions), Total Accumulated Points, Match History (showing rank/placement from every past match), and Power-Up Shop.
-- Save all questions, accumulated points, owned power-ups, and match history in `localStorage`.
+- Store questions in SQL Server through the local API. Save accumulated points, owned power-ups, and match history in `localStorage`.
 
 ### Quiz Gameplay & Scoring System
 - Clicking "Start Quiz" runs a session of up to 20 questions, with a 30-second countdown timer per question.

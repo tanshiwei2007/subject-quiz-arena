@@ -9,7 +9,7 @@ Subject Quiz Arena is an Ionic Core web app for Tan Shi Wei's diploma project. Q
 3. Run `npm install` in this project folder.
 4. Run `npm start` and open `http://localhost:4173` in a browser.
 
-The server connects to `LAPTOP-53C9VAFT\SQLEXPRESS02` by default. On first start it creates the `SubjectQuizArena` database and `dbo.Questions` table, then inserts the starter rows only when the table is empty. The SSMS scripts are `database/schema.sql` and `database/seed.sql`.
+The server connects to the existing `SubjectQuizArena` database on `LAPTOP-53C9VAFT\SQLEXPRESS02` by default. It reads and writes the existing `dbo.Questions` table; `npm start` does not create, modify, or seed database objects. If you need to initialize a new database, the optional SSMS scripts are `database/schema.sql` and `database/seed.sql`.
 
 ### Optional connection settings
 
