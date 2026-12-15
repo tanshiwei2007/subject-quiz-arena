@@ -326,6 +326,44 @@ function saveQuestions() {
   localStorage.setItem(storageKeys.questions, JSON.stringify(questions));
 }
 
+// Returns twenty saved lesson questions or creates the starter set.
+function loadLessonQuestions() {
+  const saved = localStorage.getItem("quizLessonQuestions");
+  if (saved) return JSON.parse(saved);
+  const topics = [
+    ["What is 7 + 5?", ["10", "11", "12", "13"], 2], ["What is 9 - 4?", ["3", "4", "5", "6"], 2], ["What is 3 × 4?", ["7", "12", "14", "16"], 1], ["What is 20 ÷ 5?", ["2", "3", "4", "5"], 2], ["Which planet is called the Red Planet?", ["Venus", "Mars", "Jupiter", "Mercury"], 1],
+    ["How many sides does a hexagon have?", ["5", "6", "7", "8"], 1], ["What is the capital of Japan?", ["Seoul", "Beijing", "Tokyo", "Bangkok"], 2], ["Which gas do plants absorb?", ["Oxygen", "Nitrogen", "Carbon dioxide", "Hydrogen"], 2], ["What is 15 + 16?", ["29", "30", "31", "32"], 2], ["Which ocean is largest?", ["Atlantic", "Indian", "Arctic", "Pacific"], 3],
+    ["What is 18 × 7?", ["116", "126", "136", "146"], 1], ["Solve: 3x + 5 = 20", ["3", "4", "5", "6"], 2], ["What is the square root of 144?", ["10", "11", "12", "14"], 2], ["Which layer protects Earth from UV rays?", ["Ozone layer", "Crust", "Mantle", "Core"], 0], ["What is 2/3 of  ninety?", ["30", "45", "60", "75"], 2],
+    ["Which is the largest planet?", ["Earth", "Saturn", "Jupiter", "Neptune"], 2], ["What is the past tense of 'go'?", ["Goed", "Gone", "Went", "Going"], 2], ["What is 144 ÷ 12?", ["10", "11", "12", "14"], 2], ["Which organ pumps blood?", ["Lungs", "Liver", "Heart", "Kidney"], 2], ["Solve: 5² + 3²", ["28", "30", "34", "64"], 2]
+  ];
+  return topics.map(([question, choices, answer], index) => ({ id: `lesson-${index + 1}`, question, choices, answer, difficulty: index < 10 ? "Easy" : "Hard" }));
+}
+
+let lessonQuestions = loadLessonQuestions();
+if (!localStorage.getItem("quizLessonQuestions")) localStorage.setItem("quizLessonQuestions", JSON.stringify(lessonQuestions));
+
+// Saves the lesson question list in this browser.
+function saveLessonQuestions() { localStorage.setItem("quizLessonQuestions", JSON.stringify(lessonQuestions)); }
+
+// Shows lesson questions with practice, add, and delete controls.
+function renderLessonQuestions() {
+  const list = document.querySelector("#lesson-questions");
+  if (!list) return;
+  list.innerHTML = lessonQuestions.map((item) => `<article class="panel lesson-question-card"><span class="count-pill">${item.difficulty}</span><h3>${escapeText(item.question)}</h3><div class="lesson-choice-grid">${item.choices.map((choice, index) => `<button class="lesson-choice answer-color-${index}" type="button" data-lesson-answer="${item.id}" data-choice="${index}">${String.fromCharCode(65 + index)} · ${escapeText(choice)}</button>`).join("")}</div><p class="lesson-feedback" data-feedback="${item.id}" aria-live="polite"></p><button class="button button-blue" type="button" data-add-lesson="${item.id}">Add to Question Bank</button> <button class="delete-button" type="button" data-delete-lesson="${item.id}">Delete lesson question</button></article>`).join("");
+}
+
+// Handles practice answers and lesson question management clicks.
+function handleLessonQuestionClick(event) {
+  const item = lessonQuestions.find((question) => question.id === (event.target.dataset.lessonAnswer || event.target.dataset.addLesson || event.target.dataset.deleteLesson));
+  if (!item) return;
+  if (event.target.dataset.lessonAnswer) {
+    const feedback = document.querySelector(`[data-feedback="${item.id}"]`);
+    feedback.textContent = Number(event.target.dataset.choice) === item.answer ? "Correct! Great work." : `Try again. The correct answer is ${item.choices[item.answer]}.`;
+  }
+  if (event.target.dataset.addLesson) { questions.push({ question: item.question, choices: [...item.choices], answer: item.answer }); saveQuestions(); renderQuestions(); event.target.textContent = "Added to Question Bank"; }
+  if (event.target.dataset.deleteLesson) { lessonQuestions = lessonQuestions.filter((question) => question.id !== item.id); saveLessonQuestions(); renderLessonQuestions(); }
+}
+
 // Shows the current question bank.
 function renderQuestions() {
   const list = document.querySelector("#question-list");
@@ -411,6 +449,8 @@ function initializeHome() {
   document.querySelector(".bottom-tabs").hidden = true;
   document.querySelector("#total-points").textContent = totalPoints.toLocaleString();
   renderQuestions();
+  renderLessonQuestions();
+  document.querySelector("#lesson-questions").addEventListener("click", handleLessonQuestionClick);
   renderHistory();
   document.querySelector("#question-form").addEventListener("submit", addQuestion);
   document.querySelector("#question-list").addEventListener("click", deleteQuestion);

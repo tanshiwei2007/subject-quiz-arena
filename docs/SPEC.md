@@ -26,5 +26,8 @@ An assignment project for practicing subject questions in a Quizizz-inspired qui
 7. Account Auth (Register/Login/Forgot Password) & Profile Settings
    - Check: Register (name, email, password, confirm password), Login (email, password, links to Register & Forgot Password), and Forgot Password OTP flow work via localStorage.
    - Check: Top-right Profile button opens Profile settings (edit name, email, phone, avatar; Dark Mode black background toggle; custom Logout confirmation modal).
+8. Lesson Practice Question Bank
+   - Check: Lessons contains 20 easy and hard practice questions, with answer feedback and an Add to Question Bank action.
+   - Check: Lesson questions can be deleted, and added questions persist in localStorage with the regular question bank.
 ## Not in this version
 - Online multiplayer, backend accounts, or server-based storage.

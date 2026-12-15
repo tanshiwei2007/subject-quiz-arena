@@ -6,6 +6,17 @@ The log-prompt skill adds an entry after every task. Check each entry, then fill
 
 <!-- Entries start below this line -->
 
+## Entry 22 - 2026-12-15 00:30
+- Tool and model: Codex, GPT-6
+- Goal: Add a 20-question easy/hard lesson practice bank with add-to-bank and delete controls.
+- Prompt (exact): "我要像question bank(add a question) + 教学lesson but the 教学lesson 帮我做出 to 20 question（easy and hard）and also your question( 教学lesson) can delete of question."
+- What the agent did: Added 20 saved Lesson practice questions split into 10 Easy and 10 Hard, with four colored choices and answer feedback.
+Added controls to copy a lesson question into Question Bank and delete lesson questions; documented the feature and its test steps.
+- Files changed: docs/SPEC.md, index.html, style.css, script.js, docs/TESTS.md, docs/PROMPT_LOG.md
+- Result: Partly worked; JavaScript syntax and diff checks passed, but browser interactions and refresh behavior were not tested.
+- What I checked or changed myself: STUDENT TO FILL IN
+- Commit: STUDENT TO FILL IN
+
 ## Entry 01 - 2026-12-10 14:31
 - Tool and model: Codex, GPT-6
 - Goal: Write the concise Subject Quiz App specification and record the request.
