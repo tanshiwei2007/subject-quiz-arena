@@ -342,26 +342,7 @@ function saveQuestions() {
   localStorage.setItem(storageKeys.questions, JSON.stringify(questions));
 }
 
-// Returns twenty saved lesson questions or creates the starter set.
-function loadLessonQuestions() {
-  const saved = localStorage.getItem("quizLessonQuestions");
-  if (saved) return JSON.parse(saved);
-  const topics = [
-    ["What is 7 + 5?", ["10", "11", "12", "13"], 2], ["What is 9 - 4?", ["3", "4", "5", "6"], 2], ["What is 3 × 4?", ["7", "12", "14", "16"], 1], ["What is 20 ÷ 5?", ["2", "3", "4", "5"], 2], ["Which planet is called the Red Planet?", ["Venus", "Mars", "Jupiter", "Mercury"], 1],
-    ["How many sides does a hexagon have?", ["5", "6", "7", "8"], 1], ["What is the capital of Japan?", ["Seoul", "Beijing", "Tokyo", "Bangkok"], 2], ["Which gas do plants absorb?", ["Oxygen", "Nitrogen", "Carbon dioxide", "Hydrogen"], 2], ["What is 15 + 16?", ["29", "30", "31", "32"], 2], ["Which ocean is largest?", ["Atlantic", "Indian", "Arctic", "Pacific"], 3],
-    ["What is 18 × 7?", ["116", "126", "136", "146"], 1], ["Solve: 3x + 5 = 20", ["3", "4", "5", "6"], 2], ["What is the square root of 144?", ["10", "11", "12", "14"], 2], ["Which layer protects Earth from UV rays?", ["Ozone layer", "Crust", "Mantle", "Core"], 0], ["What is 2/3 of  ninety?", ["30", "45", "60", "75"], 2],
-    ["Which is the largest planet?", ["Earth", "Saturn", "Jupiter", "Neptune"], 2], ["What is the past tense of 'go'?", ["Goed", "Gone", "Went", "Going"], 2], ["What is 144 ÷ 12?", ["10", "11", "12", "14"], 2], ["Which organ pumps blood?", ["Lungs", "Liver", "Heart", "Kidney"], 2], ["Solve: 5² + 3²", ["28", "30", "34", "64"], 2]
-  ];
-  return topics.map(([question, choices, answer], index) => ({ id: `lesson-${index + 1}`, question, choices, answer, difficulty: index < 10 ? "Easy" : "Hard" }));
-}
-
-let lessonQuestions = loadLessonQuestions();
-if (!localStorage.getItem("quizLessonQuestions")) localStorage.setItem("quizLessonQuestions", JSON.stringify(lessonQuestions));
-
-// Saves the lesson question list in this browser.
-function saveLessonQuestions() { localStorage.setItem("quizLessonQuestions", JSON.stringify(lessonQuestions)); }
-
-// Shows lesson questions with practice, edit, and delete controls.
+// Shows tutorial tips for questions in the bank.
 function renderLessonQuestions() {
   const list = document.querySelector("#lesson-questions");
   if (!list) return;
@@ -372,58 +353,6 @@ function renderLessonQuestions() {
     const answer = item.choices[answerIndex] || "the marked correct choice";
     return `<article class="panel lesson-question-card"><span class="count-pill">Question ${index + 1}</span><h3>${escapeText(item.question)}</h3><p><strong>Explanation:</strong> The correct answer is ${String.fromCharCode(65 + answerIndex)}, “${escapeText(answer)}”. Read the question carefully, then compare each choice with this answer.</p><p><strong>Study tip:</strong> Cover the choices and try to recall “${escapeText(answer)}” from the question. Then check why the other choices do not fit.</p></article>`;
   }).join("") : '<p class="empty-state">No tutorials yet — add a question in the Question Bank first.</p>';
-}
-
-// Handles practice answers and lesson question management clicks.
-function handleLessonQuestionClick(event) {
-  const item = lessonQuestions.find((question) => question.id === (event.target.dataset.lessonAnswer || event.target.dataset.editLesson || event.target.dataset.deleteLesson || event.target.dataset.addLesson));
-  if (!item) return;
-  if (event.target.dataset.lessonAnswer) {
-    const feedback = document.querySelector(`[data-feedback="${item.id}"]`);
-    feedback.textContent = Number(event.target.dataset.choice) === item.answer ? "Correct! Great work." : `Try again. The correct answer is ${item.choices[item.answer]}.`;
-  }
-  if (event.target.dataset.editLesson) document.querySelector(`[data-edit-form="${item.id}"]`).hidden = false;
-  if (event.target.dataset.addLesson) {
-    questions.push({ question: item.question, choices: [...item.choices], answer: Number(item.answer) });
-    saveQuestions(); renderQuestions();
-    document.querySelector(`[data-feedback="${item.id}"]`).textContent = "Added to your Question Bank.";
-  }
-  if (event.target.dataset.deleteLesson) { lessonQuestions = lessonQuestions.filter((question) => question.id !== item.id); saveLessonQuestions(); renderLessonQuestions(); }
-}
-
-// Saves a lesson edit after checking all required fields.
-function saveLessonEdit(event) {
-  event.preventDefault();
-  const form = event.target;
-  const item = lessonQuestions.find((question) => question.id === form.dataset.editForm);
-  const values = new FormData(form);
-  const question = String(values.get("question")).trim();
-  const choices = [0, 1, 2, 3].map((index) => String(values.get(`choice${index}`)).trim());
-  if (!question || choices.some((choice) => !choice)) { form.querySelector(".lesson-edit-message").textContent = "Fill in the question and all four answers."; return; }
-  item.question = question;
-  item.choices = choices;
-  item.answer = Number(values.get("answer"));
-  saveLessonQuestions();
-  renderLessonQuestions();
-}
-
-// Adds a new lesson question after checking each required answer.
-function addLessonQuestion(event) {
-  event.preventDefault();
-  const form = event.target;
-  const values = new FormData(form);
-  const question = String(values.get("question")).trim();
-  const choices = [0, 1, 2, 3].map((index) => String(values.get(`choice${index}`)).trim());
-  const message = document.querySelector("#lesson-add-message");
-  if (!question || choices.some((choice) => !choice) || values.get("answer") === "") {
-    message.textContent = "Fill in the question, all four answers, and the correct answer.";
-    return;
-  }
-  lessonQuestions.push({ id: `lesson-${Date.now()}`, question, choices, answer: Number(values.get("answer")), difficulty: "Lesson" });
-  saveLessonQuestions();
-  renderLessonQuestions();
-  form.reset();
-  message.textContent = "Your lesson question has been added.";
 }
 
 // Shows the current question bank.
@@ -536,35 +465,6 @@ function initializeHome() {
   initializeAuth();
   renderRooms();
   renderShop();
-}
-
-// Starts the timed quiz using the saved lesson questions.
-function startLessonQuiz() {
-  if (!characterIsReady("#lesson-start-message")) return;
-  if (!lessonQuestions.length) {
-    document.querySelector("#lesson-start-message").textContent = "Add a lesson question before starting.";
-    return;
-  }
-  document.querySelector("#lesson-start-message").textContent = "";
-  quizQuestions = [...lessonQuestions].sort(() => Math.random() - 0.5).slice(0, 20);
-  quizMode = "solo";
-  botScores = [0, 0, 0, 0];
-  activeRoomCode = "";
-  launchQuiz();
-}
-
-// Checks a lesson practice answer and shows feedback on the page.
-function checkLessonAnswer(event) {
-  event.preventDefault();
-  const form = event.currentTarget;
-  const input = form.querySelector("input");
-  const feedback = form.querySelector(".lesson-feedback");
-  const answer = input.value.trim().toLowerCase();
-  const correctAnswer = form.dataset.answer;
-  if (!answer) { feedback.textContent = "Type an answer first, then check again."; return; }
-  feedback.textContent = answer === correctAnswer
-    ? "Correct! Great work."
-    : `Not quite. The answer is ${correctAnswer === "12" ? "12" : "the Philippines"}. Try the next lesson!`;
 }
 
 // Connects room, quiz, and shop controls.
