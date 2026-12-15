@@ -17,6 +17,17 @@ Added controls to copy a lesson question into Question Bank and delete lesson qu
 - What I checked or changed myself: STUDENT TO FILL IN
 - Commit: STUDENT TO FILL IN
 
+## Entry 26 - 2026-12-15 12:08
+- Tool and model: Codex, GPT-6
+- Goal: Remove the Question Bank intro and Tutorial prompt.
+- Prompt (exact): "remove :&#x20;\nAdd your own questions, or practice with the starter set.\n还没开始回答？可以先看 Tutorial，再回来练习这些题目。\n先看 Tutorial"
+- What the agent did: Removed the English and Chinese intro lines and the Tutorial button from the Question Bank.
+Removed the obsolete click handler so the page does not look up a missing button.
+- Files changed: index.html, script.js, docs/PROMPT_LOG.md
+- Result: Worked; searched the project for the removed text and checked the remaining handler references.
+- What I checked or changed myself: STUDENT TO FILL IN
+- Commit: STUDENT TO FILL IN
+
 ## Entry 22 - 2026-12-15 13:00
 - Tool and model: Codex, GPT-6
 - Goal: Update the Lessons view and provide inline editing for its questions.
